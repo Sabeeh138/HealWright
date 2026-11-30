@@ -36,6 +36,7 @@ const NAV = [
   { to: "/runs", label: "Runs", icon: ICONS.runs },
   { to: "/benchmarks", label: "Benchmark", icon: ICONS.bench },
   { to: "/demo", label: "Live demo", icon: ICONS.demo },
+  { to: "/try", label: "Try it", icon: ICONS.demo },
 ];
 
 function readCollapsed(): boolean {

@@ -752,9 +752,11 @@ def test_public_features_and_read_only(env: dict[str, Any]) -> None:
         "triage": False,
         "apply": False,
         "watch": False,
+        "live": False,  # Try it drives a browser on the host: off in public mode
         "demo_cooldown_s": 60,
     }
     assert env["client"].get(f"{API}/features").json()["public"] is False
+    assert env["client"].get(f"{API}/features").json()["live"] is True
     ev = env["ev_patch"]
     err(
         c.post(f"{API}/heal-events/{ev}/triage", json={"decision": "accepted"}),

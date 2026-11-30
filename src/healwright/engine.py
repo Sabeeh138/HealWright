@@ -28,6 +28,7 @@ from playwright.sync_api import Locator, Page
 
 from healwright.config import Settings
 from healwright.errors import BaselineCorrupt
+from healwright.live.overlay import emit, work_clock
 from healwright.locators import SynthesizedLocator, synthesize
 from healwright.models import (
     Candidate,
@@ -106,8 +107,10 @@ def perform(target: Locator, action: str, args: tuple[Any, ...], kwargs: dict[st
 def heal(
     req: HealRequest,
     tier2: Tier2Picker | None = None,
-    clock: Callable[[], float] = time.monotonic,
+    clock: Callable[[], float] = work_clock,
 ) -> HealOutcome:
+    """``clock`` defaults to ``time.monotonic`` minus demo pauses (live watch mode only;
+    otherwise identical to ``time.monotonic``): pauses never count towards the deadline."""
     out = HealOutcome(decision=_decision("error", "not started"))
     started = clock()
     deadline = started + req.settings.heal_deadline_s
@@ -129,6 +132,14 @@ def heal(
     except Exception as exc:  # noqa: BLE001 - fail closed: the plugin re-raises the original error
         out.decision = _decision("error", f"internal error: {type(exc).__name__}")
     out.timings_ms["total"] = round((clock() - started) * 1000, 2)
+    emit(
+        "verdict",
+        req.page,
+        status=out.decision.status,
+        reason=out.decision.reason,
+        tier=out.decision.tier,
+        timings=dict(out.timings_ms),
+    )
     return out
 
 
@@ -198,6 +209,7 @@ def _run(
         return
 
     # 4. snapshot
+    emit("snapshot_start", page)  # live overlays hidden: they must not be in the snapshot
     snap = extract(page, keep=True)
     rows = snap["rows"]
     fingerprints = [fingerprint_from_row(r, snap["viewport"]) for r in rows]
@@ -205,7 +217,16 @@ def _run(
         out.screenshot = page.screenshot(type="png", timeout=5_000)
     except Exception:  # noqa: BLE001 - a missing screenshot only affects the report
         out.screenshot = None
+    emit("snapshot_done", page)
     lap("extract")
+    emit(
+        "failed",
+        page,
+        selector=req.selector,
+        bbox=target.bbox,
+        elements=len(rows),
+        timings=dict(out.timings_ms),
+    )
 
     # 5. Tier 1 + gate (Tier 2 on gate failure)
     ranked = score_candidates(target, fingerprints, limit=15)
@@ -223,6 +244,16 @@ def _run(
         "compatible_candidates": len(ranked),
     }
     lap("tier1")
+    emit(
+        "candidates",
+        page,
+        ranked=out.candidates,
+        gate=gate,
+        compatible=len(ranked),
+        tau=settings.tau_conf,
+        delta=settings.delta_margin,
+        timings=dict(out.timings_ms),
+    )
     tier: Literal[1, 2] = 1
     if gate.accepted:
         # the gated top-1, then (if it fails verification) runners-up that are not absurd
@@ -249,10 +280,21 @@ def _run(
                 chosen=gate.top,
             )
             return
+        emit("tier2_start", page)
         pick = tier2.pick(page, target, key.action, ranked)
+        emit(
+            "tier2_done",
+            page,
+            error=pick.error,
+            index=ranked[pick.index].index
+            if pick.index is not None and 0 <= pick.index < len(ranked)
+            else None,
+            rank=(pick.index or 0) + 1,
+        )
         som = getattr(tier2, "last_image", None)
         out.som = som if isinstance(som, bytes) else None
         lap("tier2")
+        emit("tier2_timing", page, ms=out.timings_ms.get("tier2"))
         tier = 2
         if pick.error:
             out.decision = _decision("needs_human", f"Tier 2 failed: {pick.error}", tier=2)
@@ -316,9 +358,21 @@ def _run(
             if viewport
             else None
         )
+        emit("verify_start", page, index=candidate.index, locator=spec.code())
         run = run_candidate(browser, size, req.prefix, act)
         result = compare(baseline.contract, run.observed)
         lap("verify")
+        emit(
+            "verify",
+            page,
+            index=candidate.index,
+            result=result,
+            candidate=candidate,
+            locator=spec.code(),
+            prefix_steps=len(req.prefix),
+            ms=out.timings_ms.get("verify"),
+            reason=run.reason,
+        )
         label = candidate.fingerprint.accessible_name or candidate.fingerprint.tag
         tried.append(f"{label!r} ({result.outcome}: {'; '.join(result.mismatches) or 'ok'})")
         out.attempts.append(
@@ -365,6 +419,8 @@ def _run(
     candidate, spec, sandbox_result = last
 
     # 8. execute live and re-check the effect
+    # drawn BEFORE the before-state read
+    emit("final_click", page, index=candidate.index, locator=spec.code())
     net = NetworkLog(page)
     net.attach()
     try:
@@ -386,6 +442,7 @@ def _run(
         "observed": observed.model_dump(mode="json"),
     }
     lap("live")
+    emit("live_check", page, result=live, ms=out.timings_ms.get("live"))
     out.spec = spec
     if live.outcome != "pass":
         out.decision = _decision(

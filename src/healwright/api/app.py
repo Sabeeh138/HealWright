@@ -29,7 +29,15 @@ from pydantic import BaseModel, ConfigDict, StringConstraints
 import healwright
 from healwright.api.demo import DemoRunner, dev_scenarios
 from healwright.api.errors import ApiError, install
-from healwright.api.public import Cooldown, PublicOptions, read_only, shop_router, visitor_id
+from healwright.api.live import LiveLab, live_router
+from healwright.api.public import (
+    VERCEL_SITE,
+    Cooldown,
+    PublicOptions,
+    read_only,
+    shop_router,
+    visitor_id,
+)
 from healwright.apply import apply_event, diff_target, sha256_file
 from healwright.models import HealEvent
 from healwright.patcher import git_apply_check
@@ -243,6 +251,7 @@ def create_app(
     demo: DemoRunner | None = None,
     api_token: str | None = None,
     public: PublicOptions | None = None,
+    live: LiveLab | None = None,
 ) -> FastAPI:
     if paths is None:
         from healwright.config import load_settings
@@ -292,12 +301,20 @@ def create_app(
     app.state.demo = runner
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=[*VITE_ORIGINS, *opts.origins()],
+        # the hosted web app may drive THIS machine's engine (Try it), never in public mode
+        allow_origins=[*VITE_ORIGINS, *opts.origins(), *(() if opts.public else (VERCEL_SITE,))],
         allow_methods=["GET", "POST"],
+        # Chrome's Private Network Access preflight: the hosted web app may call this
+        # engine on the user's own machine (Try it); never in public mode
+        allow_private_network=not opts.public,
         allow_headers=["Authorization", "Content-Type", "Idempotency-Key", "X-Request-ID"],
         expose_headers=["X-Request-ID"],
     )
     install(app, api_token)
+    # before the main router: it ends with the /api catch-all
+    lab = live or LiveLab(paths.repo_root, paths.artifact_root / "live-web")
+    app.state.live = lab
+    app.include_router(live_router(lab, public=opts.public), prefix=API)
     app.include_router(router(paths, runner, opts), prefix=API)
     if opts.shop_url:
         app.include_router(shop_router(opts.shop_url))
@@ -318,6 +335,7 @@ def router(paths: Paths, runner: DemoRunner, opts: PublicOptions | None = None) 
             "triage": not opts.public,
             "apply": not opts.public,
             "watch": not opts.public,
+            "live": not opts.public,
             "demo_cooldown_s": opts.cooldown_s if opts.public else 0,
         }
 

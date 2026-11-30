@@ -47,3 +47,6 @@ frontend/.vercel/
 
 # CI test report (scripts/ci_annotate.py)
 test-results.xml
+.healwright/live/
+flows/generated/
+.healwright/live-web/

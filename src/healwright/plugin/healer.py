@@ -26,6 +26,7 @@ from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from healwright.config import Settings
 from healwright.engine import HealOutcome, HealRequest, Tier2Picker, heal
 from healwright.errors import PatchError
+from healwright.live.overlay import emit
 from healwright.models import HealEvent, StepKey
 from healwright.patcher import git_apply_check, make_patch, suggestion
 from healwright.plugin.proxy import ActionStep, ActionTracker, RunStats, Via
@@ -54,6 +55,7 @@ class Healer:
         self.runs = runs
         self.stats = stats
         self.tier2 = tier2
+        self._last_diff: str | None = None  # the last event's patch (live demo commentary)
 
     # ------------------------------------------------------------------ StepHealer
     def probe_kwargs(self, kwargs: dict[str, Any]) -> dict[str, Any]:
@@ -98,6 +100,7 @@ class Healer:
         event_id = new_id()
         self._record(event_id, key, outcome, via, selector, tracker.test_file, call_line)
         status = outcome.decision.status
+        emit("recorded", page, event_id=event_id, status=status, diff=self._last_diff)
         self.stats.heal_status[status] += 1
         plain = {k: v for k, v in kwargs.items() if k != "timeout"}
 
@@ -208,6 +211,7 @@ class Healer:
             diff, sha = self._patch(
                 event_id, key, outcome, via, selector, test_file, line, artifacts
             )
+            self._last_diff = diff
             event = HealEvent(
                 id=event_id,
                 run_id=self.runs.run_id,

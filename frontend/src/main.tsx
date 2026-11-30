@@ -11,6 +11,8 @@ import { LandingPage } from "./pages/LandingPage";
 import { RunDetailPage } from "./pages/RunDetailPage";
 import { RunsPage } from "./pages/RunsPage";
 import { ShowcaseDemoPage } from "./pages/ShowcaseDemoPage";
+import { LiveRunPage } from "./pages/LiveRunPage";
+import { TryItPage } from "./pages/TryItPage";
 import { SHOWCASE } from "./api/client";
 
 const router = createBrowserRouter([
@@ -23,6 +25,8 @@ const router = createBrowserRouter([
       { path: "/events/:eventId", element: <HealEventPage /> },
       { path: "/benchmarks", element: <BenchmarkPage /> },
       { path: "/demo", element: SHOWCASE ? <ShowcaseDemoPage /> : <DemoPage /> },
+      { path: "/try", element: <TryItPage /> },
+      { path: "/try/runs/:runId", element: <LiveRunPage /> },
       { path: "*", element: <EmptyState title="Page not found">There is no page at this address.</EmptyState> },
     ],
   },

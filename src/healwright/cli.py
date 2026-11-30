@@ -9,6 +9,10 @@ success. It shares its checks with the API (``healwright.apply``). Unlike the AP
 the CLI does not require the heal to be accepted first: running it is the decision.
 
 ``healwright report <run_id>`` writes the run's self-contained HTML report and prints its path.
+
+``healwright live --url <site> --flow <file> --mutation rename|distractor|regression [--watch]``
+records a green run, breaks the target in our own browser and runs the flow with HealWright on
+(``healwright.live.runner``).
 """
 
 from __future__ import annotations
@@ -78,6 +82,27 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("event_id")
     rp = sub.add_parser("report", help="write a run's self-contained HTML report")
     rp.add_argument("run_id")
+    lv = sub.add_parser("live", help="break a real page in our browser and watch the heal")
+    lv.add_argument("--url", required=True, help="site under test (the flow's base URL)")
+    lv.add_argument("--flow", required=True, type=Path, help="sync Playwright pytest flow file")
+    lv.add_argument(
+        "--mutation", required=True, choices=("rename", "distractor", "regression", "all")
+    )
+    lv.add_argument("--target", default=None, help="selector to break (default: CHAOS_TARGET)")
+    lv.add_argument("--watch", action="store_true", help="visible browser, slow motion, overlays")
+    lv.add_argument(
+        "--pace",
+        choices=("slow", "normal", "fast"),
+        default="slow",
+        help="watch-mode speed (default slow); no effect without --watch",
+    )
+    lv.add_argument(
+        "--narration",
+        choices=("ai", "template"),
+        default="ai",
+        help="stage headlines written live by the AI model from real facts (default), or plain",
+    )
+    lv.add_argument("--video", type=Path, default=None, help="record the heal run's pages here")
     s = sub.add_parser("serve", help="run the triage API and frontend on 127.0.0.1")
     s.add_argument("--host", default="127.0.0.1", help="non-local needs HEALWRIGHT_API_TOKEN")
     s.add_argument("--port", type=int, default=8000)
@@ -86,6 +111,19 @@ def main(argv: list[str] | None = None) -> int:
         return _apply(args.event_id)
     if args.cmd == "report":
         return _report(args.run_id)
+    if args.cmd == "live":
+        from healwright.live.runner import run_live
+
+        return run_live(
+            args.url,
+            args.flow,
+            args.mutation,
+            watch=args.watch,
+            target=args.target,
+            pace=args.pace,
+            narration=args.narration,
+            video_dir=args.video,
+        )
     return _serve(args.host, args.port)
 
 

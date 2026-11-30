@@ -24,6 +24,7 @@ from typing import Any, Literal
 
 from playwright.sync_api import Browser, BrowserContext, Page
 
+from healwright.live.overlay import emit
 from healwright.models import PostConditionSignature
 from healwright.plugin.proxy import ActionStep, GotoStep, PrefixStep
 from healwright.recorder.contract import NetworkLog, PageState, observe
@@ -113,6 +114,7 @@ def run_candidate(
         net = NetworkLog(page)
         net.attach()
         for i, step in enumerate(prefix):
+            emit("sandbox_step", None, index=i, total=len(prefix), step=step)
             try:
                 replay_step(page, step)
                 if isinstance(step, ActionStep):
@@ -124,6 +126,7 @@ def run_candidate(
         before = stable_state(page)
         mark = net.mark()
         started = time.perf_counter()
+        emit("sandbox_action", None)
         try:
             action(page)
         except Exception as exc:  # noqa: BLE001 - the candidate itself could not be acted on

@@ -14,6 +14,7 @@ from playwright.sync_api import Page
 
 from healwright.engine import Tier2Pick
 from healwright.errors import BudgetExhausted, ProviderError
+from healwright.live.overlay import emit
 from healwright.models import Candidate, ElementFingerprint
 from healwright.tier2.prompt import MarkRow, build_prompt, marks_table
 from healwright.tier2.router import Router
@@ -45,7 +46,9 @@ class VlmPicker:
         shown = list(candidates[: self.max_marks])
         if not shown:
             return Tier2Pick(None)
+        emit("ai_shot_start", page)  # live demo: overlays out of the AI's screenshot
         png = self._screenshot(page)
+        emit("ai_shot_done", page)
         if png is None:
             return Tier2Pick(None, error="screenshot failed")
         size = page.viewport_size or {"width": 1280, "height": 800}
