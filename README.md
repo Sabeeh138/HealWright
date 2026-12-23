@@ -1,10 +1,10 @@
 # HealWright
 
-**Self-healing Playwright selectors that never fake a pass.**
+A Python plugin for pytest-playwright that recovers broken selectors and checks what happens after the replacement action.
 
-**Live site:** [healwright.vercel.app](https://healwright.vercel.app): the dashboard, the benchmark and a recorded demo, built from real run data.
+Suppose a checkout button changes its ID. HealWright uses the last successful run to identify likely replacements, then compares the outcome with the recorded behavior. If verification fails, the test stays red. A verified recovery produces a patch for review.
 
-HealWright is a pytest-playwright plugin for Python tests. When a selector breaks because of a harmless UI change (a renamed id, a CSS refactor, a reworded button, a translated page), HealWright finds the element the test meant, **proves the replacement does the same thing**, lets the test continue and writes a patch for you to review. If it cannot prove it, the original Playwright error is raised unchanged and the test stays red.
+[Dashboard and recorded demo](https://healwright.vercel.app) · [Quick start](#quick-start) · [Benchmark results](#results) · [Benchmark code](benchmark/)
 
 ![HealWright overview](docs/screenshots/landing-light-1366.png)
 
