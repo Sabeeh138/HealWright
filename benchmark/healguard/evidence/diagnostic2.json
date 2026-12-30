@@ -1,0 +1,718 @@
+{
+  "system": "healguard",
+  "split": "dev",
+  "vlm_mode": "replay",
+  "providers": "default",
+  "pacing": {
+    "HEALWRIGHT_VLM_MAX_RETRIES": "4",
+    "HEALWRIGHT_VLM_RETRY_AFTER_CAP_S": "60"
+  },
+  "provider_calls": {},
+  "runs": 1,
+  "started_at": "2026-12-30T15:18:30+00:00",
+  "finished_at": "2026-12-30T15:18:46+00:00",
+  "rows": [
+    {
+      "id": "dev-01-id-rename",
+      "class": "id_rename",
+      "expected": "healed",
+      "fired": [
+        "add_to_cart"
+      ],
+      "clean": [
+        "add_to_cart"
+      ],
+      "expected_action": "add_to_cart",
+      "test_passed": true,
+      "pytest_output": ".                                                                        [100%]\n1 passed in 6.22s\n",
+      "extra_actions": [],
+      "events": [
+        {
+          "status": "healed",
+          "tier": null,
+          "reason": "accepted button \"add to cart\" in form: verified same identity; proposed by similarity, semantic",
+          "bridge_ms": 205.06000000750646,
+          "step": {
+            "test_nodeid": "examples/test_cart.py::test_add_to_cart[chromium]",
+            "action": "click",
+            "selector": "#add-to-cart",
+            "occurrence": 0
+          },
+          "via": "page",
+          "decision": {
+            "key": "step",
+            "status": "accepted",
+            "candidates": [
+              {
+                "idx": 7,
+                "votes": [
+                  "similarity",
+                  "semantic"
+                ],
+                "verdict": "same",
+                "reasons": [
+                  "same role and accessible name \"add to cart\""
+                ],
+                "summary": "button \"add to cart\" in form"
+              },
+              {
+                "idx": 8,
+                "votes": [
+                  "similarity",
+                  "semantic"
+                ],
+                "verdict": "uncertain",
+                "reasons": [
+                  "accessible name changed but overlaps: \"add to cart\" -> \"add to wishlist\" (possible copy edit)"
+                ],
+                "summary": "button \"add to wishlist\" in form"
+              }
+            ],
+            "explanation": "accepted button \"add to cart\" in form: verified same identity; proposed by similarity, semantic",
+            "at": "2026-12-30T15:18:45.254Z",
+            "selector": "[data-hg-c=\"7\"]",
+            "suggestedLocator": "page.getByRole('button', { name: /^add to cart$/i })"
+          },
+          "snapshot": {
+            "cands": [
+              {
+                "idx": 0,
+                "fp": {
+                  "tag": "a",
+                  "role": "link",
+                  "name": "chaos wear",
+                  "text": "chaos wear",
+                  "type": "",
+                  "nameAttr": "",
+                  "hrefPath": "/",
+                  "label": "",
+                  "heading": "",
+                  "container": "",
+                  "dupIndex": 0,
+                  "dupCount": 1,
+                  "icon": "",
+                  "nearLabel": "",
+                  "altNames": [
+                    "chaos wear"
+                  ],
+                  "slot": {
+                    "index": 0,
+                    "count": 1
+                  },
+                  "peerNames": [
+                    "shop",
+                    "cart",
+                    "back to products",
+                    "view cart"
+                  ],
+                  "box": {
+                    "x": 0.01875,
+                    "y": 0.015,
+                    "w": 0.086669921875,
+                    "h": 0.0375
+                  },
+                  "dom": {
+                    "id": "brand",
+                    "classes": [
+                      "brand"
+                    ],
+                    "attrs": {
+                      "href": "/"
+                    },
+                    "depth": 3,
+                    "siblingIndex": 0,
+                    "parentTag": "header"
+                  }
+                },
+                "html": "<a id=\"brand\" class=\"brand\" href=\"/\">Chaos Wear"
+              },
+              {
+                "idx": 1,
+                "fp": {
+                  "tag": "nav",
+                  "role": "navigation",
+                  "name": "main",
+                  "text": "shop cart",
+                  "type": "",
+                  "nameAttr": "",
+                  "hrefPath": "",
+                  "label": "",
+                  "heading": "",
+                  "container": "",
+                  "dupIndex": 0,
+                  "dupCount": 1,
+                  "icon": "",
+                  "nearLabel": "",
+                  "altNames": [
+                    "main",
+                    "shop cart"
+                  ],
+                  "slot": {
+                    "index": 0,
+                    "count": 1
+                  },
+                  "peerNames": [],
+                  "box": {
+                    "x": 0.91767578125,
+                    "y": 0.01875,
+                    "w": 0.06357421875,
+                    "h": 0.03
+                  },
+                  "dom": {
+                    "id": "",
+                    "classes": [
+                      "site-nav"
+                    ],
+                    "attrs": {
+                      "aria-label": "Main"
+                    },
+                    "depth": 3,
+                    "siblingIndex": 0,
+                    "parentTag": "header"
+                  }
+                },
+                "html": "<nav class=\"site-nav\" aria-label=\"Main\">Shop Cart"
+              },
+              {
+                "idx": 2,
+                "fp": {
+                  "tag": "a",
+                  "role": "link",
+                  "name": "shop",
+                  "text": "shop",
+                  "type": "",
+                  "nameAttr": "",
+                  "hrefPath": "/",
+                  "label": "",
+                  "heading": "",
+                  "container": "nav:main",
+                  "dupIndex": 0,
+                  "dupCount": 1,
+                  "icon": "",
+                  "nearLabel": "",
+                  "altNames": [
+                    "shop"
+                  ],
+                  "slot": {
+                    "index": 0,
+                    "count": 2
+                  },
+                  "peerNames": [
+                    "cart"
+                  ],
+                  "box": {
+                    "x": 0.91767578125,
+                    "y": 0.01875,
+                    "w": 0.0283935546875,
+                    "h": 0.03
+                  },
+                  "dom": {
+                    "id": "nav-home",
+                    "classes": [
+                      "nav-link"
+                    ],
+                    "attrs": {
+                      "data-testid": "nav-home",
+                      "href": "/"
+                    },
+                    "depth": 4,
+                    "siblingIndex": 0,
+                    "parentTag": "nav"
+                  }
+                },
+                "html": "<a id=\"nav-home\" data-testid=\"nav-home\" class=\"nav-link\" href=\"/\">Shop"
+              },
+              {
+                "idx": 3,
+                "fp": {
+                  "tag": "a",
+                  "role": "link",
+                  "name": "cart",
+                  "text": "cart",
+                  "type": "",
+                  "nameAttr": "",
+                  "hrefPath": "/cart",
+                  "label": "",
+                  "heading": "",
+                  "container": "nav:main",
+                  "dupIndex": 0,
+                  "dupCount": 1,
+                  "icon": "",
+                  "nearLabel": "",
+                  "altNames": [
+                    "cart"
+                  ],
+                  "slot": {
+                    "index": 1,
+                    "count": 2
+                  },
+                  "peerNames": [
+                    "shop"
+                  ],
+                  "box": {
+                    "x": 0.9585693359375,
+                    "y": 0.01875,
+                    "w": 0.0226806640625,
+                    "h": 0.03
+                  },
+                  "dom": {
+                    "id": "nav-cart",
+                    "classes": [
+                      "nav-link"
+                    ],
+                    "attrs": {
+                      "data-testid": "nav-cart",
+                      "href": "/cart"
+                    },
+                    "depth": 4,
+                    "siblingIndex": 1,
+                    "parentTag": "nav"
+                  }
+                },
+                "html": "<a id=\"nav-cart\" data-testid=\"nav-cart\" class=\"nav-link\" href=\"/cart\">Cart"
+              },
+              {
+                "idx": 4,
+                "fp": {
+                  "tag": "h1",
+                  "role": "heading",
+                  "name": "trail running shoes",
+                  "text": "trail running shoes",
+                  "type": "",
+                  "nameAttr": "",
+                  "hrefPath": "",
+                  "label": "",
+                  "heading": "",
+                  "container": "",
+                  "dupIndex": 0,
+                  "dupCount": 1,
+                  "icon": "",
+                  "nearLabel": "",
+                  "altNames": [
+                    "trail running shoes"
+                  ],
+                  "slot": {
+                    "index": 0,
+                    "count": 1
+                  },
+                  "peerNames": [
+                    "item added"
+                  ],
+                  "box": {
+                    "x": 0.1125,
+                    "y": 0.09875,
+                    "w": 0.775,
+                    "h": 0.0525
+                  },
+                  "dom": {
+                    "id": "product-title",
+                    "classes": [
+                      "page-title"
+                    ],
+                    "attrs": {},
+                    "depth": 3,
+                    "siblingIndex": 0,
+                    "parentTag": "main"
+                  }
+                },
+                "html": "<h1 id=\"product-title\" class=\"page-title\">Trail Running Shoes"
+              },
+              {
+                "idx": 5,
+                "fp": {
+                  "tag": "label",
+                  "role": "",
+                  "name": "quantity",
+                  "text": "quantity",
+                  "type": "",
+                  "nameAttr": "",
+                  "hrefPath": "",
+                  "label": "quantity",
+                  "heading": "trail running shoes",
+                  "container": "form",
+                  "dupIndex": 0,
+                  "dupCount": 1,
+                  "icon": "",
+                  "nearLabel": "",
+                  "altNames": [
+                    "quantity"
+                  ],
+                  "slot": {
+                    "index": 0,
+                    "count": 4
+                  },
+                  "peerNames": [
+                    "cw.ref(\"qty\",document.currentscript.previouselementsibling)",
+                    "cw.bind(document.currentscript.previouselementsibling,\"add_to_cart\",{\"pid\":1})",
+                    "cw.bind(document.currentscript.previouselementsibling,\"add_to_wishlist\",{\"pid\":1})"
+                  ],
+                  "box": {
+                    "x": 0.1125,
+                    "y": 0.30875,
+                    "w": 0.04921875,
+                    "h": 0.03
+                  },
+                  "dom": {
+                    "id": "",
+                    "classes": [
+                      "field-label"
+                    ],
+                    "attrs": {
+                      "for": "qty"
+                    },
+                    "depth": 4,
+                    "siblingIndex": 0,
+                    "parentTag": "form"
+                  }
+                },
+                "html": "<label class=\"field-label\" for=\"qty\">Quantity"
+              },
+              {
+                "idx": 6,
+                "fp": {
+                  "tag": "input",
+                  "role": "textbox",
+                  "name": "quantity",
+                  "text": "",
+                  "type": "number",
+                  "nameAttr": "qty",
+                  "hrefPath": "",
+                  "label": "quantity",
+                  "heading": "trail running shoes",
+                  "container": "form",
+                  "dupIndex": 0,
+                  "dupCount": 1,
+                  "icon": "",
+                  "nearLabel": "quantity",
+                  "altNames": [
+                    "quantity"
+                  ],
+                  "slot": {
+                    "index": 0,
+                    "count": 1
+                  },
+                  "peerNames": [],
+                  "box": {
+                    "x": 0.17109375,
+                    "y": 0.3,
+                    "w": 0.05625,
+                    "h": 0.0475
+                  },
+                  "dom": {
+                    "id": "qty",
+                    "classes": [
+                      "field-input"
+                    ],
+                    "attrs": {
+                      "data-testid": "qty",
+                      "type": "number",
+                      "name": "qty",
+                      "min": "1",
+                      "max": "10",
+                      "value": "1"
+                    },
+                    "depth": 4,
+                    "siblingIndex": 0,
+                    "parentTag": "form"
+                  }
+                },
+                "html": "<input id=\"qty\" data-testid=\"qty\" class=\"field-input\" type=\"number\" name=\"qty\" min=\"1\" max=\"10\" value=\"1\">"
+              },
+              {
+                "idx": 7,
+                "fp": {
+                  "tag": "button",
+                  "role": "button",
+                  "name": "add to cart",
+                  "text": "add to cart",
+                  "type": "button",
+                  "nameAttr": "",
+                  "hrefPath": "",
+                  "label": "",
+                  "heading": "trail running shoes",
+                  "container": "form",
+                  "dupIndex": 0,
+                  "dupCount": 1,
+                  "icon": "",
+                  "nearLabel": "",
+                  "altNames": [
+                    "add to cart"
+                  ],
+                  "slot": {
+                    "index": 0,
+                    "count": 2
+                  },
+                  "peerNames": [
+                    "add to wishlist"
+                  ],
+                  "box": {
+                    "x": 0.23671875,
+                    "y": 0.2975,
+                    "w": 0.0853515625,
+                    "h": 0.0525
+                  },
+                  "dom": {
+                    "id": "btn-add-basket-x7",
+                    "classes": [
+                      "btn",
+                      "btn-primary"
+                    ],
+                    "attrs": {
+                      "data-testid": "add-basket",
+                      "type": "button"
+                    },
+                    "depth": 4,
+                    "siblingIndex": 0,
+                    "parentTag": "form"
+                  }
+                },
+                "html": "<button id=\"btn-add-basket-x7\" data-testid=\"add-basket\" class=\"btn btn-primary\" type=\"button\">Add to cart"
+              },
+              {
+                "idx": 8,
+                "fp": {
+                  "tag": "button",
+                  "role": "button",
+                  "name": "add to wishlist",
+                  "text": "add to wishlist",
+                  "type": "button",
+                  "nameAttr": "",
+                  "hrefPath": "",
+                  "label": "",
+                  "heading": "trail running shoes",
+                  "container": "form",
+                  "dupIndex": 0,
+                  "dupCount": 1,
+                  "icon": "",
+                  "nearLabel": "",
+                  "altNames": [
+                    "add to wishlist"
+                  ],
+                  "slot": {
+                    "index": 1,
+                    "count": 2
+                  },
+                  "peerNames": [
+                    "add to cart"
+                  ],
+                  "box": {
+                    "x": 0.3314453125,
+                    "y": 0.2975,
+                    "w": 0.1046630859375,
+                    "h": 0.0525
+                  },
+                  "dom": {
+                    "id": "add-to-wishlist",
+                    "classes": [
+                      "btn",
+                      "btn-secondary"
+                    ],
+                    "attrs": {
+                      "data-testid": "add-to-wishlist",
+                      "type": "button"
+                    },
+                    "depth": 4,
+                    "siblingIndex": 1,
+                    "parentTag": "form"
+                  }
+                },
+                "html": "<button id=\"add-to-wishlist\" data-testid=\"add-to-wishlist\" class=\"btn btn-secondary\" type=\"button\">Add to wishlist"
+              },
+              {
+                "idx": 9,
+                "fp": {
+                  "tag": "p",
+                  "role": "status",
+                  "name": "",
+                  "text": "",
+                  "type": "",
+                  "nameAttr": "",
+                  "hrefPath": "",
+                  "label": "",
+                  "heading": "trail running shoes",
+                  "container": "",
+                  "dupIndex": 0,
+                  "dupCount": 1,
+                  "icon": "",
+                  "nearLabel": "",
+                  "altNames": [],
+                  "slot": {
+                    "index": 0,
+                    "count": 1
+                  },
+                  "peerNames": [],
+                  "box": {
+                    "x": 0.1125,
+                    "y": 0.37,
+                    "w": 0.775,
+                    "h": 0.03
+                  },
+                  "dom": {
+                    "id": "cart-status",
+                    "classes": [
+                      "status"
+                    ],
+                    "attrs": {
+                      "role": "status",
+                      "aria-live": "polite"
+                    },
+                    "depth": 3,
+                    "siblingIndex": 2,
+                    "parentTag": "main"
+                  }
+                },
+                "html": "<p id=\"cart-status\" class=\"status\" role=\"status\" aria-live=\"polite\">"
+              },
+              {
+                "idx": 10,
+                "fp": {
+                  "tag": "a",
+                  "role": "link",
+                  "name": "back to products",
+                  "text": "back to products",
+                  "type": "",
+                  "nameAttr": "",
+                  "hrefPath": "/",
+                  "label": "",
+                  "heading": "trail running shoes",
+                  "container": "",
+                  "dupIndex": 0,
+                  "dupCount": 1,
+                  "icon": "",
+                  "nearLabel": "",
+                  "altNames": [
+                    "back to products"
+                  ],
+                  "slot": {
+                    "index": 0,
+                    "count": 1
+                  },
+                  "peerNames": [
+                    "chaos wear",
+                    "shop",
+                    "cart",
+                    "view cart"
+                  ],
+                  "box": {
+                    "x": 0.1125,
+                    "y": 0.44,
+                    "w": 0.09268798828125,
+                    "h": 0.03
+                  },
+                  "dom": {
+                    "id": "back-to-shop",
+                    "classes": [
+                      "link"
+                    ],
+                    "attrs": {
+                      "href": "/"
+                    },
+                    "depth": 3,
+                    "siblingIndex": 0,
+                    "parentTag": "main"
+                  }
+                },
+                "html": "<a id=\"back-to-shop\" class=\"link\" href=\"/\">Back to products"
+              }
+            ],
+            "omitted": 0
+          },
+          "original": {
+            "tag": "button",
+            "role": "button",
+            "name": "add to cart",
+            "text": "add to cart",
+            "type": "button",
+            "nameAttr": "",
+            "hrefPath": "",
+            "label": "",
+            "heading": "trail running shoes",
+            "container": "form",
+            "dupIndex": 0,
+            "dupCount": 1,
+            "icon": "",
+            "nearLabel": "",
+            "altNames": [
+              "add to cart"
+            ],
+            "slot": {
+              "index": 0,
+              "count": 2
+            },
+            "peerNames": [
+              "add to wishlist"
+            ],
+            "box": {
+              "x": 0.23671875,
+              "y": 0.2975,
+              "w": 0.0853515625,
+              "h": 0.0525
+            },
+            "dom": {
+              "id": "add-to-cart",
+              "classes": [
+                "btn",
+                "btn-primary"
+              ],
+              "attrs": {
+                "data-testid": "add-to-cart",
+                "type": "button"
+              },
+              "depth": 4,
+              "siblingIndex": 0,
+              "parentTag": "form"
+            }
+          },
+          "total_ms": 240.34699999901932
+        }
+      ],
+      "outcome": "true_heal",
+      "wall_s": 15.4,
+      "run": 0
+    }
+  ],
+  "aggregate": {
+    "scenarios": 1,
+    "outcomes": {
+      "true_heal": 1
+    },
+    "true_heal_rate": 1.0,
+    "true_heals": 1,
+    "healable": 1,
+    "false_heals_on_traps": 0,
+    "silent_false_heal_rate": 0.0,
+    "precision_of_accepted_heals": 1.0,
+    "tier1_share_of_heals": 0.0,
+    "latency_ms": {
+      "tier1": {
+        "p50": null,
+        "p95": null,
+        "n": 0
+      },
+      "tier2": {
+        "p50": null,
+        "p95": null,
+        "n": 0
+      },
+      "all_heals": {
+        "p50": 240.3,
+        "p95": 240.3,
+        "n": 1
+      }
+    },
+    "patches": {
+      "healed_events": 1,
+      "apply_check_ok": 0,
+      "no_patch": 0,
+      "failed": 0
+    },
+    "provider_failures": 0,
+    "errors": 0
+  },
+  "provenance": {
+    "original_sha256": "ae26a9740c7c4c27e279b8c8c4c70a384fc60bd5b6cf92109170800e0561be0f",
+    "base": "81b8d9dea7897d22142abfb5cb0ae5d6483118ee",
+    "scope": "Uncommitted development probe, pre-metadata wrapper, no model. Historical runner defaults in header are inactive. Excluded from full runs.",
+    "redactions": []
+  }
+}

@@ -37,3 +37,9 @@ None at freeze. The following entries track subsequent changes.
   scored coverage and uses only the pytest status line to avoid local paths.
   Tested with the bundled Python Chromium for browser parity. The replication
   uses the separate Node Playwright browser.
+* 2026-12-30, after both full runs. Added report generation, a local HTML
+  viewer, documentation and evidence tests. The viewer is separate from the
+  product interface. The report distinguishes direct and test-specific names
+  because the cart items differed. Reviewed repeat decisions without timestamps
+  and noted frontend installation overlapping the second run. No changes to
+  candidate selection, acceptance, scoring, scenario membership or retries.

@@ -47,6 +47,10 @@ Every scenario is checked natively (HealWright off): unmutated, its test passes 
 
 ## Systems and metrics
 
+The [healguard evaluation](HEALGUARD_EVALUATION.md) extends this benchmark with
+an independent proposer and verifier. Its [generated results](../benchmark/healguard/evidence/tables.md)
+keep the historical runs and fresh measurements separate.
+
 Runner: `benchmark/run.py` (black box: environment variables, pytest subprocesses, the store's action log). Systems: `native` (plugin off), `greedy` (τ 0, δ 0, no verifier, no Tier 2), `rawhtml` (page HTML with scripts/styles/comments removed, truncated to 20,000 characters, plus the element description, to one CSS selector used as-is; no gate, no verifier; `benchmark/rawhtml_plugin.py`), `healwright`, and the ablations `healwright_noverify` and `tier1_only`. Every number in reports comes from a generated `results.json` / `summary.md`.
 
 VLM replies are cached in `benchmark/vlm_cache/` (committed): `record` mode fills it, `replay` reproduces the same answers at zero calls.

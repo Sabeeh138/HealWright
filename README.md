@@ -102,6 +102,9 @@ Browse runs and heal events (screenshots, candidate scores, recorded versus obse
 
 ## Benchmark
 
+The separate [healguard 1.1.0 evaluation](docs/HEALGUARD_EVALUATION.md) includes
+scenario evidence, verifier policies and repeat runs. Its dependencies are optional.
+
 ```bash
 uv run python -m benchmark.run --split dev --system healwright --vlm-mode replay
 uv run python -m benchmark.run --split eval --providers groq --system <system> --vlm-mode replay --tag <tag>

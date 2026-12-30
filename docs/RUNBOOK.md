@@ -96,6 +96,8 @@ uv run pytest tests/integration/test_release_gate.py --run-release-gate   # inva
 
 ## 6. Benchmark
 
+For the optional external system, follow the [isolated setup and reproduction steps](HEALGUARD_EVALUATION.md#reproduction).
+
 ```bash
 uv run python -m benchmark.run --split dev  --system healwright --vlm-mode replay     # quick check on the dev set
 uv run python -m benchmark.run --split eval --providers groq --system <system> --vlm-mode replay --tag <tag>

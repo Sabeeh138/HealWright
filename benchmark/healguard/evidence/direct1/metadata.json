@@ -1,0 +1,35 @@
+{
+  "start": "2026-12-30T16:01:24.916947+00:00",
+  "mode": "direct",
+  "git": "e36b74dafeef8291b430e16212e161099f9f9bc9",
+  "diff": "",
+  "python": "3.11.18 (main, Dec 15 2026, 20:43:22) [MSC v.1944 64 bit (AMD64)]",
+  "node": "v22.24.0",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "hardware": {
+    "cpu": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+    "bytes": 8448536576
+  },
+  "threads": 8,
+  "manifest": "a575a6eccf6130ff4aff4a61c5cede68c2b805bc59881298afb320b82308c586",
+  "npm_lock": "5d043cb3ecd89ea61aeb275ed644da43bf46a2791d19bc7b8770816fcd025522",
+  "uv_lock": "1ca3868ea8825ddb9215d379c3c206d449c67384c5d9af884ffe5684c92d023c",
+  "playwright": "Version 1.66.1",
+  "effects": false,
+  "llm": false,
+  "healguard": "1.1.0",
+  "proposers": [
+    "similarity",
+    "semantic"
+  ],
+  "uncertain": "abstain",
+  "retries": 0,
+  "check": [
+    "default",
+    "strict"
+  ],
+  "browser": "161.0.8219.4",
+  "status": "complete",
+  "end": "2026-12-30T16:01:55.266737+00:00",
+  "seconds": 30.35899999999674
+}
