@@ -38,6 +38,7 @@ from typing import Any
 
 import httpx
 
+from benchmark.healguard import runner as hg
 from chaos_store.scenario import Scenario, iter_scenarios
 from chaos_store.serve import serve_in_thread
 
@@ -96,6 +97,7 @@ SMOKE_10 = (
 # system -> HealWright environment (None = plugin disabled)
 SYSTEMS: dict[str, dict[str, str] | None] = {
     "native": None,
+    "healguard": {"HEALWRIGHT_MODE": "off"},
     "healwright": {"HEALWRIGHT_MODE": "heal"},
     "tier1_only": {"HEALWRIGHT_MODE": "heal", "HEALWRIGHT_VLM_RUN_CAP": "0"},
     "healwright_noverify": {"HEALWRIGHT_MODE": "heal", "HEALWRIGHT_VERIFY": "false"},
@@ -362,7 +364,11 @@ def run_scenario(
                 session = f"clean-{n}-{hashlib.sha256(s.test.encode()).hexdigest()[:10]}-{i}"
                 env = base_env(store, session, work)
                 env["HEALWRIGHT_MODE"] = "record"
+                if system == "healguard":
+                    clean_report = hg.configure(env, work, "record")
                 proc = pytest_run(s.test, env)
+                if system == "healguard":
+                    hg.read_report(clean_report, proc.returncode, {})
                 if proc.returncode != 0:
                     raise RuntimeError(f"clean run failed: {proc.stdout[-500:]}")
                 clean_cache[s.test] = actions(store, session)
@@ -381,7 +387,24 @@ def run_scenario(
             if cache_dir is not None:
                 env["HEALWRIGHT_VLM_CACHE_DIR"] = str(cache_dir)
         before = set((work / "artifacts" / "runs").glob("*/events.jsonl"))
+        if system == "healguard":
+            report = hg.configure(env, work, "verify")
         proc = pytest_run(s.test, env)
+        if system == "healguard":
+            fired = actions(store, session)
+            row.update(
+                fired=fired,
+                clean=clean_cache[s.test],
+                expected_action=s.expected.action_id,
+                test_passed=proc.returncode == 0,
+                pytest_summary=proc.stdout.splitlines()[-1:] or [],
+            )
+            row["extra_actions"] = list((Counter(fired) - Counter(clean_cache[s.test])).elements())
+            hg.read_report(report, proc.returncode, row)
+            healed = [e for e in row["events"] if e["status"] == "healed"]
+            row["outcome"] = classify(s, row["test_passed"], fired, row["clean"], bool(healed))
+            row["wall_s"] = round(time.perf_counter() - t0, 2)
+            return row
         if proc.returncode not in (0, 1):  # 0 passed, 1 failed; anything else is a harness error
             raise RuntimeError(f"pytest exit {proc.returncode}: {proc.stdout[-500:]}")
         passed = proc.returncode == 0
@@ -408,6 +431,10 @@ def run_scenario(
             }
         )
     except (RuntimeError, subprocess.TimeoutExpired, httpx.HTTPError) as exc:
+        if system == "healguard":
+            clean_cache.pop(s.test, None)
+            if isinstance(exc, subprocess.TimeoutExpired) and session.startswith("bench-"):
+                row["fired"] = actions(store, session)
         error = f"{type(exc).__name__}: {str(exc)[:300]}"
         detail = getattr(exc, "stderr", None)  # timeout capture summary (str on timeout)
         if isinstance(exc, subprocess.TimeoutExpired) and isinstance(detail, str):
@@ -492,6 +519,8 @@ def aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def summary_md(result: dict[str, Any]) -> str:
+    if result["system"] == "healguard":
+        return hg.summary(result)
     agg = result["aggregate"]
     lines = [
         f"# Benchmark: {result['system']} on {result['split']} ({result['runs']} run(s), VLM {result['vlm_mode']})",
@@ -554,6 +583,8 @@ def main(argv: list[str] | None = None) -> int:
         path = args.rebuild / "results.json"
         result = json.loads(path.read_text(encoding="utf-8"))
         result["aggregate"] = aggregate(result["rows"])
+        if result["system"] == "healguard":
+            hg.score(result, aggregate)
         path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
         (args.rebuild / "summary.md").write_text(summary_md(result), encoding="utf-8")
         print(f"rebuilt {args.rebuild}")
@@ -613,6 +644,9 @@ def main(argv: list[str] | None = None) -> int:
         "rows": rows,
         "aggregate": aggregate(rows),
     }
+    if args.system == "healguard":
+        result.update(vlm_mode="off", providers=None, pacing={})
+        hg.score(result, aggregate)
     folder = args.out / started.strftime("%Y-%m-%d") / name
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "results.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

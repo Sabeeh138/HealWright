@@ -1,5 +1,10 @@
 # Third-party notices
 
+The optional external benchmark uses [healguard 1.1.0](https://registry.npmjs.org/healguard/1.1.0)
+(MIT, Copyright © 2026 Suneet Malhotra) and Playwright for Node 1.66.1
+(Apache-2.0). Both install separately under benchmark/healguard. No package
+source or private correspondence is redistributed by this integration.
+
 HealWright itself is MIT-licensed (see `LICENSE`). The web app in `frontend/` contains code copied from, or depends on, the third-party work below.
 
 ## UI elements copied from uiverse.io

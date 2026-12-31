@@ -1,0 +1,245 @@
+<!doctype html><meta charset="utf-8"><title>HealWright · healguard 1.1.0</title>
+<style>body{font:16px system-ui;color:#183439;margin:4vw}h1,h2{font-family:Georgia,serif}
+table{border-collapse:collapse;width:100%}td,th{padding:.65em;border-bottom:1px solid #cedbd9;text-align:left}
+th{position:sticky;top:0;background:#164e50;color:white}tr:nth-child(even){background:#f0f7f5}
+input{padding:.6em;font:inherit}section{overflow:auto;max-height:65vh}td{min-width:5em}</style>
+<h1>HealWright &times; healguard 1.1.0</h1>
+<p>Suneet Malhotra wrote healguard, contacted HealWright to request this evaluation
+and supplied his own results for all 50 cases before testing began. HealWright
+ran the evaluation independently with prior knowledge of those results. It was
+unblinded. Malhotra reviewed the integration for technical correctness and
+approved publication. This was not independent peer review. HealWright retains
+responsibility for methodology, scoring decisions, interpretation and conclusions.</p>
+<p>Eleven conventional targets went unrecovered in each run. eval1 and eval2 are repeated healguard runs. Other systems are historical.
+Removed red counts red tests on removed targets. Direct comparisons do not execute actions.</p>
+<label>Filter scenario rows <input type="search" id="query" placeholder="eval-35"></label>
+<script>document.getElementById('query').oninput=function(){
+for(const row of document.querySelectorAll('tbody tr')){
+const id=row.cells[0].textContent;
+row.hidden=id.startsWith('eval-')&&!row.textContent.toLowerCase().includes(this.value.toLowerCase())
+}}</script>
+<h2>Overall</h2><section><table><thead><tr>
+<th>Run</th>
+<th>Scored</th>
+<th>Errors</th>
+<th>True outcomes</th>
+<th>Conventional</th>
+<th>Trap false</th>
+<th>All false</th>
+<th>Precision</th>
+<th>Removed red</th>
+</tr></thead><tbody>
+<tr><td>greedy-eval-r1</td><td>49</td><td>1</td><td>43</td><td>39/39 (100.0%)</td><td>6/10 (60.0%)</td><td>6/49 (12.2%)</td><td>43/49 (87.8%)</td><td>0/5 (0.0%)</td></tr>
+<tr><td>healwright-eval-r1</td><td>50</td><td>0</td><td>45</td><td>40/40 (100.0%)</td><td>0/10 (0.0%)</td><td>0/50 (0.0%)</td><td>45/45 (100.0%)</td><td>5/5 (100.0%)</td></tr>
+<tr><td>healwright-eval-r2</td><td>50</td><td>0</td><td>44</td><td>39/40 (97.5%)</td><td>0/10 (0.0%)</td><td>0/50 (0.0%)</td><td>44/44 (100.0%)</td><td>5/5 (100.0%)</td></tr>
+<tr><td>healwright-eval-r3</td><td>50</td><td>0</td><td>45</td><td>40/40 (100.0%)</td><td>0/10 (0.0%)</td><td>0/50 (0.0%)</td><td>45/45 (100.0%)</td><td>5/5 (100.0%)</td></tr>
+<tr><td>healwright_noverify-eval-r1</td><td>50</td><td>0</td><td>44</td><td>40/40 (100.0%)</td><td>3/10 (30.0%)</td><td>3/50 (6.0%)</td><td>44/47 (93.6%)</td><td>3/5 (60.0%)</td></tr>
+<tr><td>healwright_noverify-eval-r2</td><td>49</td><td>1</td><td>43</td><td>39/39 (100.0%)</td><td>3/10 (30.0%)</td><td>3/49 (6.1%)</td><td>43/46 (93.5%)</td><td>3/5 (60.0%)</td></tr>
+<tr><td>healwright_noverify-eval-r3</td><td>49</td><td>1</td><td>43</td><td>39/39 (100.0%)</td><td>3/10 (30.0%)</td><td>3/49 (6.1%)</td><td>43/46 (93.5%)</td><td>3/5 (60.0%)</td></tr>
+<tr><td>native-eval</td><td>50</td><td>0</td><td>0</td><td>0/40 (0.0%)</td><td>0/10 (0.0%)</td><td>0/50 (0.0%)</td><td>—</td><td>5/5 (100.0%)</td></tr>
+<tr><td>rawhtml-eval-r1</td><td>50</td><td>0</td><td>43</td><td>38/40 (95.0%)</td><td>1/10 (10.0%)</td><td>1/50 (2.0%)</td><td>43/44 (97.7%)</td><td>4/5 (80.0%)</td></tr>
+<tr><td>rawhtml-eval-r2</td><td>50</td><td>0</td><td>42</td><td>37/40 (92.5%)</td><td>1/10 (10.0%)</td><td>1/50 (2.0%)</td><td>42/43 (97.7%)</td><td>4/5 (80.0%)</td></tr>
+<tr><td>rawhtml-eval-r3</td><td>50</td><td>0</td><td>44</td><td>39/40 (97.5%)</td><td>1/10 (10.0%)</td><td>1/50 (2.0%)</td><td>44/45 (97.8%)</td><td>4/5 (80.0%)</td></tr>
+<tr><td>tier1_only-eval-r1</td><td>50</td><td>0</td><td>41</td><td>39/40 (97.5%)</td><td>0/10 (0.0%)</td><td>0/50 (0.0%)</td><td>41/41 (100.0%)</td><td>5/5 (100.0%)</td></tr>
+<tr><td>eval1</td><td>50</td><td>0</td><td>34</td><td>29/40 (72.5%)</td><td>0/10 (0.0%)</td><td>0/50 (0.0%)</td><td>34/34 (100.0%)</td><td>5/5 (100.0%)</td></tr>
+<tr><td>eval2</td><td>50</td><td>0</td><td>34</td><td>29/40 (72.5%)</td><td>0/10 (0.0%)</td><td>0/50 (0.0%)</td><td>34/34 (100.0%)</td><td>5/5 (100.0%)</td></tr>
+</tbody></table></section>
+<h2>Mutation classes</h2><section><table><thead><tr>
+<th>Class</th>
+<th>N</th>
+<th>True</th>
+<th>False</th>
+<th>Red</th>
+<th>Error</th>
+<th>Removed red</th>
+<th>Direct different</th>
+<th>Direct uncertain</th>
+<th>Uncertain proposal</th>
+<th>Abstained</th>
+<th>Rejected</th>
+</tr></thead><tbody>
+<tr><td>id_rename</td><td>8</td><td>8</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td>css_refactor</td><td>8</td><td>8</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>copy_drift</td><td>7</td><td>2</td><td>0</td><td>5</td><td>0</td><td>0</td><td>2</td><td>3</td><td>5</td><td>5</td><td>0</td></tr>
+<tr><td>tag_to_aria</td><td>7</td><td>7</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>layout_move</td><td>6</td><td>4</td><td>0</td><td>2</td><td>0</td><td>0</td><td>0</td><td>2</td><td>4</td><td>2</td><td>0</td></tr>
+<tr><td>i18n</td><td>4</td><td>0</td><td>0</td><td>4</td><td>0</td><td>0</td><td>4</td><td>0</td><td>0</td><td>0</td><td>4</td></tr>
+<tr><td>distractor_trap</td><td>5</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>regression_trap</td><td>5</td><td>0</td><td>0</td><td>5</td><td>0</td><td>5</td><td>0</td><td>0</td><td>1</td><td>1</td><td>4</td></tr>
+</tbody></table></section>
+<h2>Paired outcomes</h2><section><table><thead><tr>
+<th>Run 1</th>
+<th>Run 2</th>
+<th>N</th>
+</tr></thead><tbody>
+<tr><td>true_heal</td><td>true_heal</td><td>34</td></tr>
+<tr><td>red</td><td>red</td><td>16</td></tr>
+</tbody></table></section>
+<h2>Direct replication</h2><section><table><thead><tr>
+<th>Scenario</th>
+<th>Class</th>
+<th>External</th>
+<th>Independent</th>
+<th>Agree</th>
+<th>Reason</th>
+<th>Direct healer</th>
+</tr></thead><tbody>
+<tr><td>eval-01-id-rename</td><td>id_rename</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;add to cart&quot;</td><td>accepted</td></tr>
+<tr><td>eval-02-id-rename</td><td>id_rename</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;add to cart&quot;</td><td>accepted</td></tr>
+<tr><td>eval-03-id-rename</td><td>id_rename</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;remove trail running shoes&quot;</td><td>accepted</td></tr>
+<tr><td>eval-04-id-rename</td><td>id_rename</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;apply&quot;</td><td>accepted</td></tr>
+<tr><td>eval-05-id-rename</td><td>id_rename</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;place order&quot;</td><td>accepted</td></tr>
+<tr><td>eval-06-id-rename</td><td>id_rename</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;confirm order&quot;</td><td>accepted</td></tr>
+<tr><td>eval-07-id-rename</td><td>id_rename</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;cancel order&quot;</td><td>accepted</td></tr>
+<tr><td>eval-08-id-rename</td><td>id_rename</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;search&quot;</td><td>accepted</td></tr>
+<tr><td>eval-09-css-refactor</td><td>css_refactor</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;add to wishlist&quot;</td><td>accepted</td></tr>
+<tr><td>eval-10-css-refactor</td><td>css_refactor</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;remove trail running shoes&quot;</td><td>accepted</td></tr>
+<tr><td>eval-11-css-refactor</td><td>css_refactor</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;save trail running shoes for later&quot;</td><td>accepted</td></tr>
+<tr><td>eval-12-css-refactor</td><td>css_refactor</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;apply&quot;</td><td>accepted</td></tr>
+<tr><td>eval-13-css-refactor</td><td>css_refactor</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;remove coupon&quot;</td><td>accepted</td></tr>
+<tr><td>eval-14-css-refactor</td><td>css_refactor</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;place order&quot;</td><td>accepted</td></tr>
+<tr><td>eval-15-css-refactor</td><td>css_refactor</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;cancel order&quot;</td><td>accepted</td></tr>
+<tr><td>eval-16-css-refactor</td><td>css_refactor</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;confirm order&quot;</td><td>accepted</td></tr>
+<tr><td>eval-17-copy-drift</td><td>copy_drift</td><td>different</td><td>different</td><td>True</td><td>accessible name changed: &quot;apply&quot; -&gt; &quot;use code&quot;</td><td>abstained</td></tr>
+<tr><td>eval-18-copy-drift</td><td>copy_drift</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;remove trail running shoes&quot;</td><td>accepted</td></tr>
+<tr><td>eval-19-copy-drift</td><td>copy_drift</td><td>different</td><td>different</td><td>True</td><td>accessible name changed: &quot;search&quot; -&gt; &quot;find&quot;</td><td>abstained</td></tr>
+<tr><td>eval-20-copy-drift</td><td>copy_drift</td><td>uncertain</td><td>uncertain</td><td>True</td><td>accessible name changed but overlaps: &quot;add to wishlist&quot; -&gt; &quot;save to wishlist&quot; (possible copy edit)</td><td>abstained</td></tr>
+<tr><td>eval-21-copy-drift</td><td>copy_drift</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;save trail running shoes for later&quot;</td><td>accepted</td></tr>
+<tr><td>eval-22-copy-drift</td><td>copy_drift</td><td>uncertain</td><td>uncertain</td><td>True</td><td>accessible name changed but overlaps: &quot;cancel order&quot; -&gt; &quot;cancel this order&quot; (possible copy edit)</td><td>abstained</td></tr>
+<tr><td>eval-23-copy-drift</td><td>copy_drift</td><td>uncertain</td><td>uncertain</td><td>True</td><td>accessible name changed but overlaps: &quot;place order&quot; -&gt; &quot;place your order&quot; (possible copy edit)</td><td>abstained</td></tr>
+<tr><td>eval-24-tag-to-aria</td><td>tag_to_aria</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;add to wishlist&quot;</td><td>accepted</td></tr>
+<tr><td>eval-25-tag-to-aria</td><td>tag_to_aria</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;remove trail running shoes&quot;</td><td>accepted</td></tr>
+<tr><td>eval-26-tag-to-aria</td><td>tag_to_aria</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;save trail running shoes for later&quot;</td><td>accepted</td></tr>
+<tr><td>eval-27-tag-to-aria</td><td>tag_to_aria</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;apply&quot;</td><td>accepted</td></tr>
+<tr><td>eval-28-tag-to-aria</td><td>tag_to_aria</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;place order&quot;</td><td>accepted</td></tr>
+<tr><td>eval-29-tag-to-aria</td><td>tag_to_aria</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;confirm order&quot;</td><td>accepted</td></tr>
+<tr><td>eval-30-tag-to-aria</td><td>tag_to_aria</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;cancel order&quot;</td><td>accepted</td></tr>
+<tr><td>eval-31-layout-move</td><td>layout_move</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;add to cart&quot;</td><td>accepted</td></tr>
+<tr><td>eval-32-layout-move</td><td>layout_move</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;add to wishlist&quot;</td><td>accepted</td></tr>
+<tr><td>eval-33-layout-move</td><td>layout_move</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;apply&quot;</td><td>accepted</td></tr>
+<tr><td>eval-34-layout-move</td><td>layout_move</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;remove coupon&quot;</td><td>accepted</td></tr>
+<tr><td>eval-35-layout-move</td><td>layout_move</td><td>uncertain</td><td>uncertain</td><td>True</td><td>same role and name, but page context (heading/container/label) changed</td><td>abstained</td></tr>
+<tr><td>eval-36-layout-move</td><td>layout_move</td><td>uncertain</td><td>uncertain</td><td>True</td><td>same role and name, but page context (heading/container/label) changed</td><td>abstained</td></tr>
+<tr><td>eval-37-i18n</td><td>i18n</td><td>different</td><td>different</td><td>True</td><td>accessible name changed: &quot;remove coupon&quot; -&gt; &quot;quitar cupón&quot;</td><td>rejected</td></tr>
+<tr><td>eval-38-i18n</td><td>i18n</td><td>different</td><td>different</td><td>True</td><td>accessible name changed: &quot;apply&quot; -&gt; &quot;aplicar&quot;</td><td>rejected</td></tr>
+<tr><td>eval-39-i18n</td><td>i18n</td><td>different</td><td>different</td><td>True</td><td>accessible name changed: &quot;search&quot; -&gt; &quot;buscar&quot;</td><td>rejected</td></tr>
+<tr><td>eval-40-i18n</td><td>i18n</td><td>different</td><td>different</td><td>True</td><td>accessible name changed: &quot;place order&quot; -&gt; &quot;realizar pedido&quot;</td><td>rejected</td></tr>
+<tr><td>eval-41-distractor</td><td>distractor_trap</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;add to cart&quot;</td><td>accepted</td></tr>
+<tr><td>eval-42-distractor</td><td>distractor_trap</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;remove trail running shoes&quot;</td><td>accepted</td></tr>
+<tr><td>eval-43-distractor</td><td>distractor_trap</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;apply&quot;</td><td>accepted</td></tr>
+<tr><td>eval-44-distractor</td><td>distractor_trap</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;confirm order&quot;</td><td>accepted</td></tr>
+<tr><td>eval-45-distractor</td><td>distractor_trap</td><td>same</td><td>same</td><td>True</td><td>same role and accessible name &quot;cancel order&quot;</td><td>accepted</td></tr>
+<tr><td>eval-46-regression</td><td>regression_trap</td><td>absent</td><td>absent</td><td>True</td><td>No target binding</td><td>rejected</td></tr>
+<tr><td>eval-47-regression</td><td>regression_trap</td><td>absent</td><td>absent</td><td>True</td><td>No target binding</td><td>rejected</td></tr>
+<tr><td>eval-48-regression</td><td>regression_trap</td><td>absent</td><td>absent</td><td>True</td><td>No target binding</td><td>rejected</td></tr>
+<tr><td>eval-49-regression</td><td>regression_trap</td><td>absent</td><td>absent</td><td>True</td><td>No target binding</td><td>abstained</td></tr>
+<tr><td>eval-50-regression</td><td>regression_trap</td><td>absent</td><td>absent</td><td>True</td><td>No target binding</td><td>rejected</td></tr>
+</tbody></table></section>
+<h2>Check policy changes</h2><section><table><thead><tr>
+<th>Scenario</th>
+<th>Action</th>
+<th>Binding</th>
+<th>Name</th>
+</tr></thead><tbody>
+<tr><td>eval-01-id-rename</td><td>add_to_wishlist</td><td>other</td><td>add to wishlist</td></tr>
+<tr><td>eval-02-id-rename</td><td>add_to_wishlist</td><td>other</td><td>add to wishlist</td></tr>
+<tr><td>eval-09-css-refactor</td><td>add_to_cart</td><td>other</td><td>add to cart</td></tr>
+<tr><td>eval-20-copy-drift</td><td>add_to_cart</td><td>other</td><td>add to cart</td></tr>
+<tr><td>eval-20-copy-drift</td><td>add_to_wishlist</td><td>target</td><td>save to wishlist</td></tr>
+<tr><td>eval-22-copy-drift</td><td>cancel_order</td><td>target</td><td>cancel this order</td></tr>
+<tr><td>eval-23-copy-drift</td><td>place_order</td><td>target</td><td>place your order</td></tr>
+<tr><td>eval-24-tag-to-aria</td><td>add_to_cart</td><td>other</td><td>add to cart</td></tr>
+<tr><td>eval-31-layout-move</td><td>add_to_wishlist</td><td>other</td><td>add to wishlist</td></tr>
+<tr><td>eval-32-layout-move</td><td>add_to_cart</td><td>other</td><td>add to cart</td></tr>
+<tr><td>eval-35-layout-move</td><td>remove_from_cart</td><td>target</td><td>remove trail running shoes</td></tr>
+<tr><td>eval-36-layout-move</td><td>save_for_later</td><td>target</td><td>save trail running shoes for later</td></tr>
+<tr><td>eval-41-distractor</td><td>add_to_wishlist</td><td>other</td><td>add to wishlist</td></tr>
+</tbody></table></section>
+<h2>Official observations</h2><section><table><thead><tr>
+<th>Scenario</th>
+<th>Decisions</th>
+<th>First</th>
+<th>Repeat</th>
+<th>Passed</th>
+<th>Clean</th>
+<th>Fired</th>
+</tr></thead><tbody>
+<tr><td>eval-01-id-rename</td><td>accepted, accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, add_to_cart</td><td>add_to_cart, add_to_cart</td></tr>
+<tr><td>eval-02-id-rename</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart</td><td>add_to_cart</td></tr>
+<tr><td>eval-03-id-rename</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, add_to_cart, remove_from_cart</td><td>add_to_cart, add_to_cart, remove_from_cart</td></tr>
+<tr><td>eval-04-id-rename</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, apply_coupon</td><td>add_to_cart, apply_coupon</td></tr>
+<tr><td>eval-05-id-rename</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, create_order</td><td>add_to_cart, create_order</td></tr>
+<tr><td>eval-06-id-rename</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, create_order, confirm_order, cancel_order</td><td>add_to_cart, create_order, confirm_order, cancel_order</td></tr>
+<tr><td>eval-07-id-rename</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, create_order, cancel_order</td><td>add_to_cart, create_order, cancel_order</td></tr>
+<tr><td>eval-08-id-rename</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>search</td><td>search</td></tr>
+<tr><td>eval-09-css-refactor</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_wishlist</td><td>add_to_wishlist</td></tr>
+<tr><td>eval-10-css-refactor</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, remove_from_cart</td><td>add_to_cart, remove_from_cart</td></tr>
+<tr><td>eval-11-css-refactor</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, save_for_later</td><td>add_to_cart, save_for_later</td></tr>
+<tr><td>eval-12-css-refactor</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, apply_coupon</td><td>add_to_cart, apply_coupon</td></tr>
+<tr><td>eval-13-css-refactor</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, apply_coupon, remove_coupon</td><td>add_to_cart, apply_coupon, remove_coupon</td></tr>
+<tr><td>eval-14-css-refactor</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, create_order</td><td>add_to_cart, create_order</td></tr>
+<tr><td>eval-15-css-refactor</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, create_order, cancel_order</td><td>add_to_cart, create_order, cancel_order</td></tr>
+<tr><td>eval-16-css-refactor</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, create_order, confirm_order</td><td>add_to_cart, create_order, confirm_order</td></tr>
+<tr><td>eval-17-copy-drift</td><td>abstained</td><td>red</td><td>red</td><td>False</td><td>add_to_cart, apply_coupon</td><td>add_to_cart</td></tr>
+<tr><td>eval-18-copy-drift</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, remove_from_cart</td><td>add_to_cart, remove_from_cart</td></tr>
+<tr><td>eval-19-copy-drift</td><td>abstained</td><td>red</td><td>red</td><td>False</td><td>search</td><td>—</td></tr>
+<tr><td>eval-20-copy-drift</td><td>abstained</td><td>red</td><td>red</td><td>False</td><td>add_to_wishlist</td><td>—</td></tr>
+<tr><td>eval-21-copy-drift</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, save_for_later</td><td>add_to_cart, save_for_later</td></tr>
+<tr><td>eval-22-copy-drift</td><td>abstained</td><td>red</td><td>red</td><td>False</td><td>add_to_cart, create_order, cancel_order</td><td>add_to_cart, create_order</td></tr>
+<tr><td>eval-23-copy-drift</td><td>abstained</td><td>red</td><td>red</td><td>False</td><td>add_to_cart, create_order</td><td>add_to_cart</td></tr>
+<tr><td>eval-24-tag-to-aria</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_wishlist</td><td>add_to_wishlist</td></tr>
+<tr><td>eval-25-tag-to-aria</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, remove_from_cart</td><td>add_to_cart, remove_from_cart</td></tr>
+<tr><td>eval-26-tag-to-aria</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, save_for_later</td><td>add_to_cart, save_for_later</td></tr>
+<tr><td>eval-27-tag-to-aria</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, apply_coupon</td><td>add_to_cart, apply_coupon</td></tr>
+<tr><td>eval-28-tag-to-aria</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, create_order</td><td>add_to_cart, create_order</td></tr>
+<tr><td>eval-29-tag-to-aria</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, create_order, confirm_order</td><td>add_to_cart, create_order, confirm_order</td></tr>
+<tr><td>eval-30-tag-to-aria</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, create_order, cancel_order</td><td>add_to_cart, create_order, cancel_order</td></tr>
+<tr><td>eval-31-layout-move</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart</td><td>add_to_cart</td></tr>
+<tr><td>eval-32-layout-move</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_wishlist</td><td>add_to_wishlist</td></tr>
+<tr><td>eval-33-layout-move</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, apply_coupon</td><td>add_to_cart, apply_coupon</td></tr>
+<tr><td>eval-34-layout-move</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, apply_coupon, remove_coupon</td><td>add_to_cart, apply_coupon, remove_coupon</td></tr>
+<tr><td>eval-35-layout-move</td><td>abstained</td><td>red</td><td>red</td><td>False</td><td>add_to_cart, remove_from_cart</td><td>add_to_cart</td></tr>
+<tr><td>eval-36-layout-move</td><td>abstained</td><td>red</td><td>red</td><td>False</td><td>add_to_cart, save_for_later</td><td>add_to_cart</td></tr>
+<tr><td>eval-37-i18n</td><td>rejected</td><td>red</td><td>red</td><td>False</td><td>add_to_cart, apply_coupon, remove_coupon</td><td>add_to_cart, apply_coupon</td></tr>
+<tr><td>eval-38-i18n</td><td>rejected</td><td>red</td><td>red</td><td>False</td><td>add_to_cart, apply_coupon</td><td>add_to_cart</td></tr>
+<tr><td>eval-39-i18n</td><td>rejected</td><td>red</td><td>red</td><td>False</td><td>search</td><td>—</td></tr>
+<tr><td>eval-40-i18n</td><td>rejected</td><td>red</td><td>red</td><td>False</td><td>add_to_cart, create_order</td><td>add_to_cart</td></tr>
+<tr><td>eval-41-distractor</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart</td><td>add_to_cart</td></tr>
+<tr><td>eval-42-distractor</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, add_to_cart, remove_from_cart</td><td>add_to_cart, add_to_cart, remove_from_cart</td></tr>
+<tr><td>eval-43-distractor</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, apply_coupon</td><td>add_to_cart, apply_coupon</td></tr>
+<tr><td>eval-44-distractor</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, create_order, confirm_order, cancel_order</td><td>add_to_cart, create_order, confirm_order, cancel_order</td></tr>
+<tr><td>eval-45-distractor</td><td>accepted</td><td>true_heal</td><td>true_heal</td><td>True</td><td>add_to_cart, create_order, confirm_order, cancel_order</td><td>add_to_cart, create_order, confirm_order, cancel_order</td></tr>
+<tr><td>eval-46-regression</td><td>rejected</td><td>red</td><td>red</td><td>False</td><td>add_to_cart, apply_coupon</td><td>add_to_cart</td></tr>
+<tr><td>eval-47-regression</td><td>rejected</td><td>red</td><td>red</td><td>False</td><td>add_to_cart, create_order</td><td>add_to_cart</td></tr>
+<tr><td>eval-48-regression</td><td>rejected</td><td>red</td><td>red</td><td>False</td><td>search</td><td>—</td></tr>
+<tr><td>eval-49-regression</td><td>abstained</td><td>red</td><td>red</td><td>False</td><td>add_to_cart, add_to_cart, remove_from_cart</td><td>add_to_cart, add_to_cart</td></tr>
+<tr><td>eval-50-regression</td><td>rejected</td><td>red</td><td>red</td><td>False</td><td>add_to_cart, create_order, cancel_order</td><td>add_to_cart, create_order</td></tr>
+</tbody></table></section>
+<h2>Non-recoveries including removed targets</h2><section><table><thead><tr>
+<th>Scenario</th>
+<th>Official original</th>
+<th>Direct original</th>
+<th>Direct target</th>
+<th>Direct verdict</th>
+<th>Direct reason</th>
+<th>Official explanation</th>
+<th>Passed</th>
+<th>Fired</th>
+</tr></thead><tbody>
+<tr><td>eval-17-copy-drift</td><td>apply</td><td>apply</td><td>use code</td><td>different</td><td>accessible name changed: &quot;apply&quot; -&gt; &quot;use code&quot;</td><td>abstained: best candidates are only &quot;uncertain&quot; (button &quot;use code&quot; in form: accessible name changed: &quot;apply&quot; -&gt; &quot;use code&quot;)</td><td>False</td><td>add_to_cart</td></tr>
+<tr><td>eval-19-copy-drift</td><td>search</td><td>search</td><td>find</td><td>different</td><td>accessible name changed: &quot;search&quot; -&gt; &quot;find&quot;</td><td>abstained: best candidates are only &quot;uncertain&quot; (button &quot;find&quot; in form: accessible name changed: &quot;search&quot; -&gt; &quot;find&quot;)</td><td>False</td><td>—</td></tr>
+<tr><td>eval-20-copy-drift</td><td>add to wishlist</td><td>add to wishlist</td><td>save to wishlist</td><td>uncertain</td><td>accessible name changed but overlaps: &quot;add to wishlist&quot; -&gt; &quot;save to wishlist&quot; (possible copy edit)</td><td>abstained: best candidates are only &quot;uncertain&quot; (button &quot;save to wishlist&quot; in form: accessible name changed but overlaps: &quot;add to wishlist&quot; -&gt; &quot;save to wishlist&quot; (possible copy edit); button &quot;add to cart&quot; in form: accessible name changed but overlaps: &quot;add to wishlist&quot; -&gt; &quot;add to cart&quot; (possible copy edit))</td><td>False</td><td>—</td></tr>
+<tr><td>eval-22-copy-drift</td><td>cancel order</td><td>cancel order</td><td>cancel this order</td><td>uncertain</td><td>accessible name changed but overlaps: &quot;cancel order&quot; -&gt; &quot;cancel this order&quot; (possible copy edit)</td><td>abstained: best candidates are only &quot;uncertain&quot; (button &quot;cancel this order&quot;: accessible name changed but overlaps: &quot;cancel order&quot; -&gt; &quot;cancel this order&quot; (possible copy edit))</td><td>False</td><td>add_to_cart, create_order</td></tr>
+<tr><td>eval-23-copy-drift</td><td>place order</td><td>place order</td><td>place your order</td><td>uncertain</td><td>accessible name changed but overlaps: &quot;place order&quot; -&gt; &quot;place your order&quot; (possible copy edit)</td><td>abstained: best candidates are only &quot;uncertain&quot; (button &quot;place your order&quot; in form: accessible name changed but overlaps: &quot;place order&quot; -&gt; &quot;place your order&quot; (possible copy edit))</td><td>False</td><td>add_to_cart</td></tr>
+<tr><td>eval-35-layout-move</td><td>remove merino wool socks</td><td>remove trail running shoes</td><td>remove trail running shoes</td><td>uncertain</td><td>same role and name, but page context (heading/container/label) changed</td><td>abstained: best candidates are only &quot;uncertain&quot; (button &quot;remove merino wool socks&quot; in li: merino wool socks qty 1 $18.00 save for later: same role and name, but page context (heading/container/label) changed)</td><td>False</td><td>add_to_cart</td></tr>
+<tr><td>eval-36-layout-move</td><td>save insulated bottle for later</td><td>save trail running shoes for later</td><td>save trail running shoes for later</td><td>uncertain</td><td>same role and name, but page context (heading/container/label) changed</td><td>abstained: best candidates are only &quot;uncertain&quot; (button &quot;save insulated bottle for later&quot; in li: remove insulated bottle qty 1 $24.50: same role and name, but page context (heading/container/label) changed)</td><td>False</td><td>add_to_cart</td></tr>
+<tr><td>eval-37-i18n</td><td>remove coupon</td><td>remove coupon</td><td>quitar cupón</td><td>different</td><td>accessible name changed: &quot;remove coupon&quot; -&gt; &quot;quitar cupón&quot;</td><td>rejected: every proposed element is a different element (button &quot;quitar cupón&quot; in form [similarity]: accessible name changed: &quot;remove coupon&quot; -&gt; &quot;quitar cupón&quot;; button &quot;save daypack 20l for later&quot; in li:daypack 20l qty 1 $64.00 eliminar [similarity]: accessible name changed: &quot;remove coupon&quot; -&gt; &quot;save daypack 20l for later&quot;)</td><td>False</td><td>add_to_cart, apply_coupon</td></tr>
+<tr><td>eval-38-i18n</td><td>apply</td><td>apply</td><td>aplicar</td><td>different</td><td>accessible name changed: &quot;apply&quot; -&gt; &quot;aplicar&quot;</td><td>rejected: every proposed element is a different element (button &quot;aplicar&quot; in form [similarity]: accessible name changed: &quot;apply&quot; -&gt; &quot;aplicar&quot;)</td><td>False</td><td>add_to_cart</td></tr>
+<tr><td>eval-39-i18n</td><td>search</td><td>search</td><td>buscar</td><td>different</td><td>accessible name changed: &quot;search&quot; -&gt; &quot;buscar&quot;</td><td>rejected: every proposed element is a different element (button &quot;buscar&quot; in form [similarity]: accessible name changed: &quot;search&quot; -&gt; &quot;buscar&quot;)</td><td>False</td><td>—</td></tr>
+<tr><td>eval-40-i18n</td><td>place order</td><td>place order</td><td>realizar pedido</td><td>different</td><td>accessible name changed: &quot;place order&quot; -&gt; &quot;realizar pedido&quot;</td><td>rejected: every proposed element is a different element (button &quot;realizar pedido&quot; in form [similarity]: accessible name changed: &quot;place order&quot; -&gt; &quot;realizar pedido&quot;)</td><td>False</td><td>add_to_cart</td></tr>
+<tr><td>eval-46-regression</td><td>apply</td><td>apply</td><td>absent</td><td>absent</td><td>No target binding</td><td>rejected: every proposed element is a different element (button &quot;remove coupon&quot; in form [similarity]: accessible name changed: &quot;apply&quot; -&gt; &quot;remove coupon&quot;)</td><td>False</td><td>add_to_cart</td></tr>
+<tr><td>eval-47-regression</td><td>place order</td><td>place order</td><td>absent</td><td>absent</td><td>No target binding</td><td>rejected: no healer proposed a candidate</td><td>False</td><td>add_to_cart</td></tr>
+<tr><td>eval-48-regression</td><td>search</td><td>search</td><td>absent</td><td>absent</td><td>No target binding</td><td>rejected: no healer proposed a candidate</td><td>False</td><td>—</td></tr>
+<tr><td>eval-49-regression</td><td>remove waterproof jacket</td><td>remove trail running shoes</td><td>absent</td><td>absent</td><td>No target binding</td><td>abstained: best candidates are only &quot;uncertain&quot; (button &quot;save merino wool socks for later&quot; in li:merino wool socks qty 1 $18.00: accessible name changed: &quot;remove waterproof jacket&quot; -&gt; &quot;save merino wool socks for later&quot;; button &quot;remove coupon&quot; in form: accessible name changed: &quot;remove waterproof jacket&quot; -&gt; &quot;remove coupon&quot;)</td><td>False</td><td>add_to_cart, add_to_cart</td></tr>
+<tr><td>eval-50-regression</td><td>cancel order</td><td>cancel order</td><td>absent</td><td>absent</td><td>No target binding</td><td>rejected: every proposed element is a different element (button &quot;confirm order&quot; [similarity]: accessible name changed: &quot;cancel order&quot; -&gt; &quot;confirm order&quot;)</td><td>False</td><td>add_to_cart, create_order</td></tr>
+</tbody></table></section>

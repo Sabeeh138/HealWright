@@ -1,0 +1,6 @@
+{
+  "name": "healwright-benchmark-healguard",
+  "private": true,
+  "dependencies": { "healguard": "1.1.0" },
+  "devDependencies": { "playwright": "1.66.1" }
+}

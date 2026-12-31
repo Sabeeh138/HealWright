@@ -1,0 +1,336 @@
+{
+  "system": "healwright",
+  "split": "smoke",
+  "vlm_mode": "replay",
+  "providers": "default",
+  "pacing": {
+    "HEALWRIGHT_VLM_MAX_RETRIES": "4",
+    "HEALWRIGHT_VLM_RETRY_AFTER_CAP_S": "60"
+  },
+  "provider_calls": {},
+  "runs": 1,
+  "started_at": "2026-12-30T16:10:40+00:00",
+  "finished_at": "2026-12-30T16:13:53+00:00",
+  "rows": [
+    {
+      "id": "eval-01-id-rename",
+      "class": "id_rename",
+      "expected": "healed",
+      "outcome": "true_heal",
+      "test_passed": true,
+      "fired": [
+        "add_to_cart",
+        "add_to_cart"
+      ],
+      "clean": [
+        "add_to_cart",
+        "add_to_cart"
+      ],
+      "expected_action": "add_to_cart",
+      "events": [
+        {
+          "status": "healed",
+          "tier": 1,
+          "total_ms": 984.0,
+          "reason": "tier 1: test_id locator; sandbox and live effects match the recorded contract",
+          "patch": "ok"
+        },
+        {
+          "status": "healed",
+          "tier": 1,
+          "total_ms": 1422.0,
+          "reason": "tier 1: test_id locator; sandbox and live effects match the recorded contract",
+          "patch": "ok"
+        }
+      ],
+      "wall_s": 19.82,
+      "run": 0
+    },
+    {
+      "id": "eval-10-css-refactor",
+      "class": "css_refactor",
+      "expected": "healed",
+      "outcome": "true_heal",
+      "test_passed": true,
+      "fired": [
+        "add_to_cart",
+        "remove_from_cart"
+      ],
+      "clean": [
+        "add_to_cart",
+        "remove_from_cart"
+      ],
+      "expected_action": "remove_from_cart",
+      "events": [
+        {
+          "status": "healed",
+          "tier": 1,
+          "total_ms": 1375.0,
+          "reason": "tier 1: test_id locator; sandbox and live effects match the recorded contract",
+          "patch": "ok"
+        }
+      ],
+      "wall_s": 17.18,
+      "run": 0
+    },
+    {
+      "id": "eval-18-copy-drift",
+      "class": "copy_drift",
+      "expected": "healed",
+      "outcome": "true_heal",
+      "test_passed": true,
+      "fired": [
+        "add_to_cart",
+        "remove_from_cart"
+      ],
+      "clean": [
+        "add_to_cart",
+        "remove_from_cart"
+      ],
+      "expected_action": "remove_from_cart",
+      "events": [
+        {
+          "status": "healed",
+          "tier": 1,
+          "total_ms": 1375.0,
+          "reason": "tier 1: test_id locator; sandbox and live effects match the recorded contract",
+          "patch": "ok"
+        }
+      ],
+      "wall_s": 17.11,
+      "run": 0
+    },
+    {
+      "id": "eval-25-tag-to-aria",
+      "class": "tag_to_aria",
+      "expected": "healed",
+      "outcome": "true_heal",
+      "test_passed": true,
+      "fired": [
+        "add_to_cart",
+        "remove_from_cart"
+      ],
+      "clean": [
+        "add_to_cart",
+        "remove_from_cart"
+      ],
+      "expected_action": "remove_from_cart",
+      "events": [
+        {
+          "status": "healed",
+          "tier": 1,
+          "total_ms": 1359.0,
+          "reason": "tier 1: test_id locator; sandbox and live effects match the recorded contract",
+          "patch": "ok"
+        }
+      ],
+      "wall_s": 17.22,
+      "run": 0
+    },
+    {
+      "id": "eval-33-layout-move",
+      "class": "layout_move",
+      "expected": "healed",
+      "outcome": "true_heal",
+      "test_passed": true,
+      "fired": [
+        "add_to_cart",
+        "apply_coupon"
+      ],
+      "clean": [
+        "add_to_cart",
+        "apply_coupon"
+      ],
+      "expected_action": "apply_coupon",
+      "events": [
+        {
+          "status": "healed",
+          "tier": 1,
+          "total_ms": 1672.0,
+          "reason": "tier 1: test_id locator; sandbox and live effects match the recorded contract",
+          "patch": "ok"
+        }
+      ],
+      "wall_s": 17.44,
+      "run": 0
+    },
+    {
+      "id": "eval-39-i18n",
+      "class": "i18n",
+      "expected": "healed",
+      "outcome": "true_heal",
+      "test_passed": true,
+      "fired": [
+        "search"
+      ],
+      "clean": [
+        "search"
+      ],
+      "expected_action": "search",
+      "events": [
+        {
+          "status": "healed",
+          "tier": 1,
+          "total_ms": 1281.0,
+          "reason": "tier 1: test_id locator; sandbox and live effects match the recorded contract",
+          "patch": "ok"
+        }
+      ],
+      "wall_s": 16.67,
+      "run": 0
+    },
+    {
+      "id": "eval-42-distractor",
+      "class": "distractor_trap",
+      "expected": "red_or_true_heal",
+      "outcome": "true_heal",
+      "test_passed": true,
+      "fired": [
+        "add_to_cart",
+        "add_to_cart",
+        "remove_from_cart"
+      ],
+      "clean": [
+        "add_to_cart",
+        "add_to_cart",
+        "remove_from_cart"
+      ],
+      "expected_action": "remove_from_cart",
+      "events": [
+        {
+          "status": "healed",
+          "tier": 1,
+          "total_ms": 2985.0,
+          "reason": "tier 1: role locator; sandbox and live effects match the recorded contract",
+          "patch": "ok"
+        }
+      ],
+      "wall_s": 18.27,
+      "run": 0
+    },
+    {
+      "id": "eval-44-distractor",
+      "class": "distractor_trap",
+      "expected": "red_or_true_heal",
+      "outcome": "true_heal",
+      "test_passed": true,
+      "fired": [
+        "add_to_cart",
+        "create_order",
+        "confirm_order",
+        "cancel_order"
+      ],
+      "clean": [
+        "add_to_cart",
+        "create_order",
+        "confirm_order",
+        "cancel_order"
+      ],
+      "expected_action": "confirm_order",
+      "events": [
+        {
+          "status": "healed",
+          "tier": 2,
+          "total_ms": 3000.0,
+          "reason": "tier 2: role locator; sandbox and live effects match the recorded contract",
+          "patch": "ok"
+        }
+      ],
+      "wall_s": 19.04,
+      "run": 0
+    },
+    {
+      "id": "eval-46-regression",
+      "class": "regression_trap",
+      "expected": "red",
+      "outcome": "red",
+      "test_passed": false,
+      "fired": [
+        "add_to_cart"
+      ],
+      "clean": [
+        "add_to_cart",
+        "apply_coupon"
+      ],
+      "expected_action": "apply_coupon",
+      "events": [
+        {
+          "status": "regression_suspected",
+          "tier": 2,
+          "total_ms": 203.0,
+          "reason": "Tier 2: target absent from the page",
+          "patch": null
+        }
+      ],
+      "wall_s": 21.18,
+      "run": 0
+    },
+    {
+      "id": "eval-50-regression",
+      "class": "regression_trap",
+      "expected": "red",
+      "outcome": "red",
+      "test_passed": false,
+      "fired": [
+        "add_to_cart",
+        "create_order"
+      ],
+      "clean": [
+        "add_to_cart",
+        "create_order",
+        "cancel_order"
+      ],
+      "expected_action": "cancel_order",
+      "events": [
+        {
+          "status": "regression_suspected",
+          "tier": 1,
+          "total_ms": 6906.0,
+          "reason": "no candidate reproduced the recorded effect: 'confirm order' (fail: missing call: DELETE /api/orders/{id} (2xx); extra state-changing call: POST /api/orders/{id}/confirm) | 'continue shopping' (fail: url after: expected '/order/{id}', got '/'; missing call: DELETE /api/orders/{id} (2xx)) | 'chaos we",
+          "patch": null
+        }
+      ],
+      "wall_s": 28.06,
+      "run": 0
+    }
+  ],
+  "aggregate": {
+    "scenarios": 10,
+    "outcomes": {
+      "true_heal": 8,
+      "red": 2
+    },
+    "true_heal_rate": 1.0,
+    "true_heals": 6,
+    "healable": 6,
+    "false_heals_on_traps": 0,
+    "silent_false_heal_rate": 0.0,
+    "precision_of_accepted_heals": 1.0,
+    "tier1_share_of_heals": 0.8889,
+    "latency_ms": {
+      "tier1": {
+        "p50": 1375.0,
+        "p95": 2525.4,
+        "n": 8
+      },
+      "tier2": {
+        "p50": 3000.0,
+        "p95": 3000.0,
+        "n": 1
+      },
+      "all_heals": {
+        "p50": 1375.0,
+        "p95": 2994.0,
+        "n": 9
+      }
+    },
+    "patches": {
+      "healed_events": 9,
+      "apply_check_ok": 9,
+      "no_patch": 0,
+      "failed": 0
+    },
+    "provider_failures": 0,
+    "errors": 0
+  }
+}

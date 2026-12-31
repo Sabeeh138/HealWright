@@ -1,0 +1,354 @@
+{
+  "overall": {
+    "greedy-eval-r1": {
+      "scored": 49,
+      "errors": 1,
+      "success": 43,
+      "recovered": 39,
+      "conventional": 39,
+      "trap_false": 6,
+      "traps": 10,
+      "false": 6,
+      "accepted": 49,
+      "correct": 43,
+      "refused": 0,
+      "removed": 5,
+      "latency": {
+        "p50": 218.0,
+        "p95": 266.0,
+        "n": 50
+      }
+    },
+    "healwright-eval-r1": {
+      "scored": 50,
+      "errors": 0,
+      "success": 45,
+      "recovered": 40,
+      "conventional": 40,
+      "trap_false": 0,
+      "traps": 10,
+      "false": 0,
+      "accepted": 45,
+      "correct": 45,
+      "refused": 5,
+      "removed": 5,
+      "latency": {
+        "p50": 1875.0,
+        "p95": 3473.0,
+        "n": 46
+      }
+    },
+    "healwright-eval-r2": {
+      "scored": 50,
+      "errors": 0,
+      "success": 44,
+      "recovered": 39,
+      "conventional": 40,
+      "trap_false": 0,
+      "traps": 10,
+      "false": 0,
+      "accepted": 44,
+      "correct": 44,
+      "refused": 5,
+      "removed": 5,
+      "latency": {
+        "p50": 1938.0,
+        "p95": 3419.2,
+        "n": 45
+      }
+    },
+    "healwright-eval-r3": {
+      "scored": 50,
+      "errors": 0,
+      "success": 45,
+      "recovered": 40,
+      "conventional": 40,
+      "trap_false": 0,
+      "traps": 10,
+      "false": 0,
+      "accepted": 45,
+      "correct": 45,
+      "refused": 5,
+      "removed": 5,
+      "latency": {
+        "p50": 1945.5,
+        "p95": 3770.0,
+        "n": 46
+      }
+    },
+    "healwright_noverify-eval-r1": {
+      "scored": 50,
+      "errors": 0,
+      "success": 44,
+      "recovered": 40,
+      "conventional": 40,
+      "trap_false": 3,
+      "traps": 10,
+      "false": 3,
+      "accepted": 47,
+      "correct": 44,
+      "refused": 3,
+      "removed": 5,
+      "latency": {
+        "p50": 219.0,
+        "p95": 326.9,
+        "n": 48
+      }
+    },
+    "healwright_noverify-eval-r2": {
+      "scored": 49,
+      "errors": 1,
+      "success": 43,
+      "recovered": 39,
+      "conventional": 39,
+      "trap_false": 3,
+      "traps": 10,
+      "false": 3,
+      "accepted": 46,
+      "correct": 43,
+      "refused": 3,
+      "removed": 5,
+      "latency": {
+        "p50": 203.0,
+        "p95": 1112.0,
+        "n": 47
+      }
+    },
+    "healwright_noverify-eval-r3": {
+      "scored": 49,
+      "errors": 1,
+      "success": 43,
+      "recovered": 39,
+      "conventional": 39,
+      "trap_false": 3,
+      "traps": 10,
+      "false": 3,
+      "accepted": 46,
+      "correct": 43,
+      "refused": 3,
+      "removed": 5,
+      "latency": {
+        "p50": 203.0,
+        "p95": 781.0,
+        "n": 47
+      }
+    },
+    "native-eval": {
+      "scored": 50,
+      "errors": 0,
+      "success": 0,
+      "recovered": 0,
+      "conventional": 40,
+      "trap_false": 0,
+      "traps": 10,
+      "false": 0,
+      "accepted": 0,
+      "correct": 0,
+      "refused": 5,
+      "removed": 5,
+      "latency": {
+        "p50": null,
+        "p95": null,
+        "n": 0
+      }
+    },
+    "rawhtml-eval-r1": {
+      "scored": 50,
+      "errors": 0,
+      "success": 43,
+      "recovered": 38,
+      "conventional": 40,
+      "trap_false": 1,
+      "traps": 10,
+      "false": 1,
+      "accepted": 44,
+      "correct": 43,
+      "refused": 4,
+      "removed": 5,
+      "latency": {
+        "p50": 399.2,
+        "p95": 1553.6,
+        "n": 45
+      }
+    },
+    "rawhtml-eval-r2": {
+      "scored": 50,
+      "errors": 0,
+      "success": 42,
+      "recovered": 37,
+      "conventional": 40,
+      "trap_false": 1,
+      "traps": 10,
+      "false": 1,
+      "accepted": 43,
+      "correct": 42,
+      "refused": 4,
+      "removed": 5,
+      "latency": {
+        "p50": 402.8,
+        "p95": 1327.9,
+        "n": 44
+      }
+    },
+    "rawhtml-eval-r3": {
+      "scored": 50,
+      "errors": 0,
+      "success": 44,
+      "recovered": 39,
+      "conventional": 40,
+      "trap_false": 1,
+      "traps": 10,
+      "false": 1,
+      "accepted": 45,
+      "correct": 44,
+      "refused": 4,
+      "removed": 5,
+      "latency": {
+        "p50": 440.5,
+        "p95": 6550.5,
+        "n": 46
+      }
+    },
+    "tier1_only-eval-r1": {
+      "scored": 50,
+      "errors": 0,
+      "success": 41,
+      "recovered": 39,
+      "conventional": 40,
+      "trap_false": 0,
+      "traps": 10,
+      "false": 0,
+      "accepted": 41,
+      "correct": 41,
+      "refused": 5,
+      "removed": 5,
+      "latency": {
+        "p50": 1882.5,
+        "p95": 3120.3,
+        "n": 42
+      }
+    },
+    "eval1": {
+      "scored": 50,
+      "errors": 0,
+      "success": 34,
+      "recovered": 29,
+      "conventional": 40,
+      "trap_false": 0,
+      "traps": 10,
+      "false": 0,
+      "accepted": 34,
+      "correct": 34,
+      "refused": 5,
+      "removed": 5,
+      "latency": {
+        "p50": 231.4,
+        "p95": 289.0,
+        "n": 35
+      }
+    },
+    "eval2": {
+      "scored": 50,
+      "errors": 0,
+      "success": 34,
+      "recovered": 29,
+      "conventional": 40,
+      "trap_false": 0,
+      "traps": 10,
+      "false": 0,
+      "accepted": 34,
+      "correct": 34,
+      "refused": 5,
+      "removed": 5,
+      "latency": {
+        "p50": 228.1,
+        "p95": 261.9,
+        "n": 35
+      }
+    }
+  },
+  "classes": {
+    "id_rename": {
+      "n": 8,
+      "true_heal": 8,
+      "reject": 0,
+      "uncertain": 0,
+      "abstain": 0,
+      "blocked": 0,
+      "safe_removed": 0,
+      "uncertain_candidate": 2
+    },
+    "css_refactor": {
+      "n": 8,
+      "true_heal": 8,
+      "reject": 0,
+      "uncertain": 0,
+      "abstain": 0,
+      "blocked": 0,
+      "safe_removed": 0,
+      "uncertain_candidate": 1
+    },
+    "copy_drift": {
+      "n": 7,
+      "red": 5,
+      "reject": 2,
+      "uncertain": 3,
+      "abstain": 5,
+      "blocked": 0,
+      "safe_removed": 0,
+      "uncertain_candidate": 5,
+      "true_heal": 2
+    },
+    "tag_to_aria": {
+      "n": 7,
+      "true_heal": 7,
+      "reject": 0,
+      "uncertain": 0,
+      "abstain": 0,
+      "blocked": 0,
+      "safe_removed": 0,
+      "uncertain_candidate": 1
+    },
+    "layout_move": {
+      "n": 6,
+      "true_heal": 4,
+      "reject": 0,
+      "uncertain": 2,
+      "abstain": 2,
+      "blocked": 0,
+      "safe_removed": 0,
+      "uncertain_candidate": 4,
+      "red": 2
+    },
+    "i18n": {
+      "n": 4,
+      "red": 4,
+      "reject": 4,
+      "uncertain": 0,
+      "abstain": 0,
+      "blocked": 4,
+      "safe_removed": 0,
+      "uncertain_candidate": 0
+    },
+    "distractor_trap": {
+      "n": 5,
+      "true_heal": 5,
+      "reject": 0,
+      "uncertain": 0,
+      "abstain": 0,
+      "blocked": 0,
+      "safe_removed": 0,
+      "uncertain_candidate": 1
+    },
+    "regression_trap": {
+      "n": 5,
+      "red": 5,
+      "reject": 0,
+      "uncertain": 0,
+      "abstain": 1,
+      "blocked": 4,
+      "safe_removed": 5,
+      "uncertain_candidate": 1
+    }
+  }
+}

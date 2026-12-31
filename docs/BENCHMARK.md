@@ -1,6 +1,22 @@
 # Chaos Benchmark
 
-Status: **complete** (eval benchmark finished 2026-11-08; 11 runs). Results are only ever generated from files under `benchmark/results/`, never typed by hand.
+Historical six-system study: **complete** (eval benchmark finished 2026-11-08; 11 runs). Historical results are generated from files under `benchmark/results/`, never typed by hand.
+
+## healguard 1.1.0
+
+Suneet Malhotra wrote healguard, contacted HealWright to request this evaluation
+and supplied his own results for all 50 cases before testing began. HealWright
+ran the evaluation independently with prior knowledge of those results. It was
+unblinded. Malhotra reviewed the integration for technical correctness and
+approved publication. This was not independent peer review. HealWright retains
+responsibility for methodology, scoring decisions, interpretation and conclusions.
+
+[Both runs](../benchmark/healguard/evidence/tables.md) scored 50/50 each with
+zero harness errors. Each recovered 29/40 conventional targets (72.5%) and
+5/5 genuine targets among distractors. [Eleven conventional tests](HEALGUARD_EVALUATION.md#mutation-and-failure-analysis)
+remained red. All five removed targets stayed red safely. False heals were
+0/50 and precision was 34/34 among scenarios with an accepted heal.
+See the [report and reproduction instructions](HEALGUARD_EVALUATION.md).
 
 ## Ground truth
 
@@ -46,6 +62,10 @@ Look-alike pairs used by distractors: Add to cart / Add to wishlist, Remove / Sa
 Every scenario is checked natively (HealWright off): unmutated, its test passes and fires the expected action; mutated, the test fails with a timeout and the expected action never fires. Dev: `tests/integration/test_scenarios.py`. Eval: `uv run pytest -m e2e tests/e2e/test_eval_scenarios.py` (~8 min).
 
 ## Systems and metrics
+
+The [healguard evaluation](HEALGUARD_EVALUATION.md) extends this benchmark with
+an independent proposer and verifier. Its [generated results](../benchmark/healguard/evidence/tables.md)
+keep the historical runs and fresh measurements separate.
 
 Runner: `benchmark/run.py` (black box: environment variables, pytest subprocesses, the store's action log). Systems: `native` (plugin off), `greedy` (τ 0, δ 0, no verifier, no Tier 2), `rawhtml` (page HTML with scripts/styles/comments removed, truncated to 20,000 characters, plus the element description, to one CSS selector used as-is; no gate, no verifier; `benchmark/rawhtml_plugin.py`), `healwright`, and the ablations `healwright_noverify` and `tier1_only`. Every number in reports comes from a generated `results.json` / `summary.md`.
 

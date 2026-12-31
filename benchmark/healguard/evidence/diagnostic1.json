@@ -1,0 +1,71 @@
+{
+  "system": "healguard",
+  "split": "dev",
+  "vlm_mode": "replay",
+  "providers": "default",
+  "pacing": {
+    "HEALWRIGHT_VLM_MAX_RETRIES": "4",
+    "HEALWRIGHT_VLM_RETRY_AFTER_CAP_S": "60"
+  },
+  "provider_calls": {},
+  "runs": 1,
+  "started_at": "2026-12-30T15:17:45+00:00",
+  "finished_at": "2026-12-30T15:17:49+00:00",
+  "rows": [
+    {
+      "id": "dev-01-id-rename",
+      "class": "id_rename",
+      "expected": "healed",
+      "outcome": "error",
+      "error": "RuntimeError: unusable healguard report: [Errno 2] No such file or directory: <temporary report path>",
+      "wall_s": 3.39,
+      "run": 0
+    }
+  ],
+  "aggregate": {
+    "scenarios": 1,
+    "outcomes": {
+      "error": 1
+    },
+    "true_heal_rate": 0.0,
+    "true_heals": 0,
+    "healable": 1,
+    "false_heals_on_traps": 0,
+    "silent_false_heal_rate": 0.0,
+    "precision_of_accepted_heals": null,
+    "tier1_share_of_heals": null,
+    "latency_ms": {
+      "tier1": {
+        "p50": null,
+        "p95": null,
+        "n": 0
+      },
+      "tier2": {
+        "p50": null,
+        "p95": null,
+        "n": 0
+      },
+      "all_heals": {
+        "p50": null,
+        "p95": null,
+        "n": 0
+      }
+    },
+    "patches": {
+      "healed_events": 0,
+      "apply_check_ok": 0,
+      "no_patch": 0,
+      "failed": 0
+    },
+    "provider_failures": 0,
+    "errors": 1
+  },
+  "provenance": {
+    "original_sha256": "99b631e0b6732b4e44aa222084eb389ec6d4ca990e7fbf501bbdfc01efc255e3",
+    "base": "81b8d9dea7897d22142abfb5cb0ae5d6483118ee",
+    "scope": "Uncommitted development probe, pre-metadata wrapper, no model. Historical runner defaults in header are inactive. Excluded from full runs.",
+    "redactions": [
+      "temporary path"
+    ]
+  }
+}

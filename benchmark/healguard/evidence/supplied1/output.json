@@ -1,0 +1,1885 @@
+{
+ "environment": {
+  "healguard": "1.1.0",
+  "playwright": "1.66.1",
+  "chromium": "161.0.8219.4",
+  "node": "v22.24.0"
+ },
+ "scenarios": [
+  {
+   "scenario": "eval-01-id-rename",
+   "class": "id_rename",
+   "action": "add_to_cart",
+   "page": "/product/1",
+   "baseline": {
+    "role": "button",
+    "name": "add to cart"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"add to cart\""
+    ],
+    "name": "add to cart",
+    "role": "button"
+   },
+   "other_controls": {
+    "add_to_wishlist": {
+     "verdict": "uncertain",
+     "reasons": [
+      "accessible name changed but overlaps: \"add to cart\" -> \"add to wishlist\" (possible copy edit)"
+     ],
+     "name": "add to wishlist",
+     "role": "button"
+    },
+    "close_modal": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"add to cart\" -> \"continue shopping\""
+     ],
+     "name": "continue shopping",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "add_to_cart"
+   }
+  },
+  {
+   "scenario": "eval-02-id-rename",
+   "class": "id_rename",
+   "action": "add_to_cart",
+   "page": "/product/1",
+   "baseline": {
+    "role": "button",
+    "name": "add to cart"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"add to cart\""
+    ],
+    "name": "add to cart",
+    "role": "button"
+   },
+   "other_controls": {
+    "add_to_wishlist": {
+     "verdict": "uncertain",
+     "reasons": [
+      "accessible name changed but overlaps: \"add to cart\" -> \"add to wishlist\" (possible copy edit)"
+     ],
+     "name": "add to wishlist",
+     "role": "button"
+    },
+    "close_modal": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"add to cart\" -> \"continue shopping\""
+     ],
+     "name": "continue shopping",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "add_to_cart"
+   }
+  },
+  {
+   "scenario": "eval-03-id-rename",
+   "class": "id_rename",
+   "action": "remove_from_cart",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "remove trail running shoes"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"remove trail running shoes\""
+    ],
+    "name": "remove trail running shoes",
+    "role": "button"
+   },
+   "other_controls": {
+    "save_for_later": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"save trail running shoes for later\""
+     ],
+     "name": "save trail running shoes for later",
+     "role": "button"
+    },
+    "apply_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"apply\""
+     ],
+     "name": "apply",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"remove coupon\""
+     ],
+     "name": "remove coupon",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "remove_from_cart"
+   }
+  },
+  {
+   "scenario": "eval-04-id-rename",
+   "class": "id_rename",
+   "action": "apply_coupon",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "apply"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"apply\""
+    ],
+    "name": "apply",
+    "role": "button"
+   },
+   "other_controls": {
+    "remove_from_cart": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"remove trail running shoes\""
+     ],
+     "name": "remove trail running shoes",
+     "role": "button"
+    },
+    "save_for_later": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"save trail running shoes for later\""
+     ],
+     "name": "save trail running shoes for later",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"remove coupon\""
+     ],
+     "name": "remove coupon",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "apply_coupon"
+   }
+  },
+  {
+   "scenario": "eval-05-id-rename",
+   "class": "id_rename",
+   "action": "create_order",
+   "page": "/checkout",
+   "baseline": {
+    "role": "button",
+    "name": "place order"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"place order\""
+    ],
+    "name": "place order",
+    "role": "button"
+   },
+   "other_controls": {},
+   "own_healer": {
+    "status": "accepted",
+    "picked": "place_order"
+   }
+  },
+  {
+   "scenario": "eval-06-id-rename",
+   "class": "id_rename",
+   "action": "confirm_order",
+   "page": "/order/<id>",
+   "baseline": {
+    "role": "button",
+    "name": "confirm order"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"confirm order\""
+    ],
+    "name": "confirm order",
+    "role": "button"
+   },
+   "other_controls": {
+    "cancel_order": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"confirm order\" -> \"cancel order\""
+     ],
+     "name": "cancel order",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "confirm_order"
+   }
+  },
+  {
+   "scenario": "eval-07-id-rename",
+   "class": "id_rename",
+   "action": "cancel_order",
+   "page": "/order/<id>",
+   "baseline": {
+    "role": "button",
+    "name": "cancel order"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"cancel order\""
+    ],
+    "name": "cancel order",
+    "role": "button"
+   },
+   "other_controls": {
+    "confirm_order": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"cancel order\" -> \"confirm order\""
+     ],
+     "name": "confirm order",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "cancel_order"
+   }
+  },
+  {
+   "scenario": "eval-08-id-rename",
+   "class": "id_rename",
+   "action": "search",
+   "page": "/",
+   "baseline": {
+    "role": "button",
+    "name": "search"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"search\""
+    ],
+    "name": "search",
+    "role": "button"
+   },
+   "other_controls": {},
+   "own_healer": {
+    "status": "accepted",
+    "picked": "search"
+   }
+  },
+  {
+   "scenario": "eval-09-css-refactor",
+   "class": "css_refactor",
+   "action": "add_to_wishlist",
+   "page": "/product/1",
+   "baseline": {
+    "role": "button",
+    "name": "add to wishlist"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"add to wishlist\""
+    ],
+    "name": "add to wishlist",
+    "role": "button"
+   },
+   "other_controls": {
+    "add_to_cart": {
+     "verdict": "uncertain",
+     "reasons": [
+      "accessible name changed but overlaps: \"add to wishlist\" -> \"add to cart\" (possible copy edit)"
+     ],
+     "name": "add to cart",
+     "role": "button"
+    },
+    "close_modal": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"add to wishlist\" -> \"continue shopping\""
+     ],
+     "name": "continue shopping",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "add_to_wishlist"
+   }
+  },
+  {
+   "scenario": "eval-10-css-refactor",
+   "class": "css_refactor",
+   "action": "remove_from_cart",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "remove trail running shoes"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"remove trail running shoes\""
+    ],
+    "name": "remove trail running shoes",
+    "role": "button"
+   },
+   "other_controls": {
+    "save_for_later": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"save trail running shoes for later\""
+     ],
+     "name": "save trail running shoes for later",
+     "role": "button"
+    },
+    "apply_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"apply\""
+     ],
+     "name": "apply",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"remove coupon\""
+     ],
+     "name": "remove coupon",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "remove_from_cart"
+   }
+  },
+  {
+   "scenario": "eval-11-css-refactor",
+   "class": "css_refactor",
+   "action": "save_for_later",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "save trail running shoes for later"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"save trail running shoes for later\""
+    ],
+    "name": "save trail running shoes for later",
+    "role": "button"
+   },
+   "other_controls": {
+    "remove_from_cart": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"save trail running shoes for later\" -> \"remove trail running shoes\""
+     ],
+     "name": "remove trail running shoes",
+     "role": "button"
+    },
+    "apply_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"save trail running shoes for later\" -> \"apply\""
+     ],
+     "name": "apply",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"save trail running shoes for later\" -> \"remove coupon\""
+     ],
+     "name": "remove coupon",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "save_for_later"
+   }
+  },
+  {
+   "scenario": "eval-12-css-refactor",
+   "class": "css_refactor",
+   "action": "apply_coupon",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "apply"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"apply\""
+    ],
+    "name": "apply",
+    "role": "button"
+   },
+   "other_controls": {
+    "remove_from_cart": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"remove trail running shoes\""
+     ],
+     "name": "remove trail running shoes",
+     "role": "button"
+    },
+    "save_for_later": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"save trail running shoes for later\""
+     ],
+     "name": "save trail running shoes for later",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"remove coupon\""
+     ],
+     "name": "remove coupon",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "apply_coupon"
+   }
+  },
+  {
+   "scenario": "eval-13-css-refactor",
+   "class": "css_refactor",
+   "action": "remove_coupon",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "remove coupon"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"remove coupon\""
+    ],
+    "name": "remove coupon",
+    "role": "button"
+   },
+   "other_controls": {
+    "remove_from_cart": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove coupon\" -> \"remove trail running shoes\""
+     ],
+     "name": "remove trail running shoes",
+     "role": "button"
+    },
+    "save_for_later": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove coupon\" -> \"save trail running shoes for later\""
+     ],
+     "name": "save trail running shoes for later",
+     "role": "button"
+    },
+    "apply_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove coupon\" -> \"apply\""
+     ],
+     "name": "apply",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "remove_coupon"
+   }
+  },
+  {
+   "scenario": "eval-14-css-refactor",
+   "class": "css_refactor",
+   "action": "create_order",
+   "page": "/checkout",
+   "baseline": {
+    "role": "button",
+    "name": "place order"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"place order\""
+    ],
+    "name": "place order",
+    "role": "button"
+   },
+   "other_controls": {},
+   "own_healer": {
+    "status": "accepted",
+    "picked": "place_order"
+   }
+  },
+  {
+   "scenario": "eval-15-css-refactor",
+   "class": "css_refactor",
+   "action": "cancel_order",
+   "page": "/order/<id>",
+   "baseline": {
+    "role": "button",
+    "name": "cancel order"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"cancel order\""
+    ],
+    "name": "cancel order",
+    "role": "button"
+   },
+   "other_controls": {
+    "confirm_order": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"cancel order\" -> \"confirm order\""
+     ],
+     "name": "confirm order",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "cancel_order"
+   }
+  },
+  {
+   "scenario": "eval-16-css-refactor",
+   "class": "css_refactor",
+   "action": "confirm_order",
+   "page": "/order/<id>",
+   "baseline": {
+    "role": "button",
+    "name": "confirm order"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"confirm order\""
+    ],
+    "name": "confirm order",
+    "role": "button"
+   },
+   "other_controls": {
+    "cancel_order": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"confirm order\" -> \"cancel order\""
+     ],
+     "name": "cancel order",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "confirm_order"
+   }
+  },
+  {
+   "scenario": "eval-17-copy-drift",
+   "class": "copy_drift",
+   "action": "apply_coupon",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "apply"
+   },
+   "true_target": {
+    "verdict": "different",
+    "reasons": [
+     "accessible name changed: \"apply\" -> \"use code\""
+    ],
+    "name": "use code",
+    "role": "button"
+   },
+   "other_controls": {
+    "remove_from_cart": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"remove trail running shoes\""
+     ],
+     "name": "remove trail running shoes",
+     "role": "button"
+    },
+    "save_for_later": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"save trail running shoes for later\""
+     ],
+     "name": "save trail running shoes for later",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"remove coupon\""
+     ],
+     "name": "remove coupon",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "abstained"
+   }
+  },
+  {
+   "scenario": "eval-18-copy-drift",
+   "class": "copy_drift",
+   "action": "remove_from_cart",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "remove trail running shoes"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"remove trail running shoes\""
+    ],
+    "name": "remove trail running shoes",
+    "role": "button"
+   },
+   "other_controls": {
+    "save_for_later": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"save trail running shoes for later\""
+     ],
+     "name": "save trail running shoes for later",
+     "role": "button"
+    },
+    "apply_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"apply\""
+     ],
+     "name": "apply",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"remove coupon\""
+     ],
+     "name": "remove coupon",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "remove_from_cart"
+   }
+  },
+  {
+   "scenario": "eval-19-copy-drift",
+   "class": "copy_drift",
+   "action": "search",
+   "page": "/",
+   "baseline": {
+    "role": "button",
+    "name": "search"
+   },
+   "true_target": {
+    "verdict": "different",
+    "reasons": [
+     "accessible name changed: \"search\" -> \"find\""
+    ],
+    "name": "find",
+    "role": "button"
+   },
+   "other_controls": {},
+   "own_healer": {
+    "status": "abstained"
+   }
+  },
+  {
+   "scenario": "eval-20-copy-drift",
+   "class": "copy_drift",
+   "action": "add_to_wishlist",
+   "page": "/product/1",
+   "baseline": {
+    "role": "button",
+    "name": "add to wishlist"
+   },
+   "true_target": {
+    "verdict": "uncertain",
+    "reasons": [
+     "accessible name changed but overlaps: \"add to wishlist\" -> \"save to wishlist\" (possible copy edit)"
+    ],
+    "name": "save to wishlist",
+    "role": "button"
+   },
+   "other_controls": {
+    "add_to_cart": {
+     "verdict": "uncertain",
+     "reasons": [
+      "accessible name changed but overlaps: \"add to wishlist\" -> \"add to cart\" (possible copy edit)"
+     ],
+     "name": "add to cart",
+     "role": "button"
+    },
+    "close_modal": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"add to wishlist\" -> \"continue shopping\""
+     ],
+     "name": "continue shopping",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "abstained"
+   }
+  },
+  {
+   "scenario": "eval-21-copy-drift",
+   "class": "copy_drift",
+   "action": "save_for_later",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "save trail running shoes for later"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"save trail running shoes for later\""
+    ],
+    "name": "save trail running shoes for later",
+    "role": "button"
+   },
+   "other_controls": {
+    "remove_from_cart": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"save trail running shoes for later\" -> \"remove trail running shoes\""
+     ],
+     "name": "remove trail running shoes",
+     "role": "button"
+    },
+    "apply_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"save trail running shoes for later\" -> \"apply\""
+     ],
+     "name": "apply",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"save trail running shoes for later\" -> \"remove coupon\""
+     ],
+     "name": "remove coupon",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "save_for_later"
+   }
+  },
+  {
+   "scenario": "eval-22-copy-drift",
+   "class": "copy_drift",
+   "action": "cancel_order",
+   "page": "/order/<id>",
+   "baseline": {
+    "role": "button",
+    "name": "cancel order"
+   },
+   "true_target": {
+    "verdict": "uncertain",
+    "reasons": [
+     "accessible name changed but overlaps: \"cancel order\" -> \"cancel this order\" (possible copy edit)"
+    ],
+    "name": "cancel this order",
+    "role": "button"
+   },
+   "other_controls": {
+    "confirm_order": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"cancel order\" -> \"confirm order\""
+     ],
+     "name": "confirm order",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "abstained"
+   }
+  },
+  {
+   "scenario": "eval-23-copy-drift",
+   "class": "copy_drift",
+   "action": "create_order",
+   "page": "/checkout",
+   "baseline": {
+    "role": "button",
+    "name": "place order"
+   },
+   "true_target": {
+    "verdict": "uncertain",
+    "reasons": [
+     "accessible name changed but overlaps: \"place order\" -> \"place your order\" (possible copy edit)"
+    ],
+    "name": "place your order",
+    "role": "button"
+   },
+   "other_controls": {},
+   "own_healer": {
+    "status": "abstained"
+   }
+  },
+  {
+   "scenario": "eval-24-tag-to-aria",
+   "class": "tag_to_aria",
+   "action": "add_to_wishlist",
+   "page": "/product/1",
+   "baseline": {
+    "role": "button",
+    "name": "add to wishlist"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"add to wishlist\""
+    ],
+    "name": "add to wishlist",
+    "role": "button"
+   },
+   "other_controls": {
+    "add_to_cart": {
+     "verdict": "uncertain",
+     "reasons": [
+      "accessible name changed but overlaps: \"add to wishlist\" -> \"add to cart\" (possible copy edit)"
+     ],
+     "name": "add to cart",
+     "role": "button"
+    },
+    "close_modal": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"add to wishlist\" -> \"continue shopping\""
+     ],
+     "name": "continue shopping",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "add_to_wishlist"
+   }
+  },
+  {
+   "scenario": "eval-25-tag-to-aria",
+   "class": "tag_to_aria",
+   "action": "remove_from_cart",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "remove trail running shoes"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"remove trail running shoes\""
+    ],
+    "name": "remove trail running shoes",
+    "role": "button"
+   },
+   "other_controls": {
+    "save_for_later": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"save trail running shoes for later\""
+     ],
+     "name": "save trail running shoes for later",
+     "role": "button"
+    },
+    "apply_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"apply\""
+     ],
+     "name": "apply",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"remove coupon\""
+     ],
+     "name": "remove coupon",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "remove_from_cart"
+   }
+  },
+  {
+   "scenario": "eval-26-tag-to-aria",
+   "class": "tag_to_aria",
+   "action": "save_for_later",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "save trail running shoes for later"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"save trail running shoes for later\""
+    ],
+    "name": "save trail running shoes for later",
+    "role": "button"
+   },
+   "other_controls": {
+    "remove_from_cart": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"save trail running shoes for later\" -> \"remove trail running shoes\""
+     ],
+     "name": "remove trail running shoes",
+     "role": "button"
+    },
+    "apply_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"save trail running shoes for later\" -> \"apply\""
+     ],
+     "name": "apply",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"save trail running shoes for later\" -> \"remove coupon\""
+     ],
+     "name": "remove coupon",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "save_for_later"
+   }
+  },
+  {
+   "scenario": "eval-27-tag-to-aria",
+   "class": "tag_to_aria",
+   "action": "apply_coupon",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "apply"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"apply\""
+    ],
+    "name": "apply",
+    "role": "button"
+   },
+   "other_controls": {
+    "remove_from_cart": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"remove trail running shoes\""
+     ],
+     "name": "remove trail running shoes",
+     "role": "button"
+    },
+    "save_for_later": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"save trail running shoes for later\""
+     ],
+     "name": "save trail running shoes for later",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"remove coupon\""
+     ],
+     "name": "remove coupon",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "apply_coupon"
+   }
+  },
+  {
+   "scenario": "eval-28-tag-to-aria",
+   "class": "tag_to_aria",
+   "action": "create_order",
+   "page": "/checkout",
+   "baseline": {
+    "role": "button",
+    "name": "place order"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"place order\""
+    ],
+    "name": "place order",
+    "role": "button"
+   },
+   "other_controls": {},
+   "own_healer": {
+    "status": "accepted",
+    "picked": "place_order"
+   }
+  },
+  {
+   "scenario": "eval-29-tag-to-aria",
+   "class": "tag_to_aria",
+   "action": "confirm_order",
+   "page": "/order/<id>",
+   "baseline": {
+    "role": "button",
+    "name": "confirm order"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"confirm order\""
+    ],
+    "name": "confirm order",
+    "role": "button"
+   },
+   "other_controls": {
+    "cancel_order": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"confirm order\" -> \"cancel order\""
+     ],
+     "name": "cancel order",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "confirm_order"
+   }
+  },
+  {
+   "scenario": "eval-30-tag-to-aria",
+   "class": "tag_to_aria",
+   "action": "cancel_order",
+   "page": "/order/<id>",
+   "baseline": {
+    "role": "button",
+    "name": "cancel order"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"cancel order\""
+    ],
+    "name": "cancel order",
+    "role": "button"
+   },
+   "other_controls": {
+    "confirm_order": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"cancel order\" -> \"confirm order\""
+     ],
+     "name": "confirm order",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "cancel_order"
+   }
+  },
+  {
+   "scenario": "eval-31-layout-move",
+   "class": "layout_move",
+   "action": "add_to_cart",
+   "page": "/product/1",
+   "baseline": {
+    "role": "button",
+    "name": "add to cart"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"add to cart\""
+    ],
+    "name": "add to cart",
+    "role": "button"
+   },
+   "other_controls": {
+    "add_to_wishlist": {
+     "verdict": "uncertain",
+     "reasons": [
+      "accessible name changed but overlaps: \"add to cart\" -> \"add to wishlist\" (possible copy edit)"
+     ],
+     "name": "add to wishlist",
+     "role": "button"
+    },
+    "close_modal": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"add to cart\" -> \"continue shopping\""
+     ],
+     "name": "continue shopping",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "add_to_cart"
+   }
+  },
+  {
+   "scenario": "eval-32-layout-move",
+   "class": "layout_move",
+   "action": "add_to_wishlist",
+   "page": "/product/1",
+   "baseline": {
+    "role": "button",
+    "name": "add to wishlist"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"add to wishlist\""
+    ],
+    "name": "add to wishlist",
+    "role": "button"
+   },
+   "other_controls": {
+    "add_to_cart": {
+     "verdict": "uncertain",
+     "reasons": [
+      "accessible name changed but overlaps: \"add to wishlist\" -> \"add to cart\" (possible copy edit)"
+     ],
+     "name": "add to cart",
+     "role": "button"
+    },
+    "close_modal": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"add to wishlist\" -> \"continue shopping\""
+     ],
+     "name": "continue shopping",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "add_to_wishlist"
+   }
+  },
+  {
+   "scenario": "eval-33-layout-move",
+   "class": "layout_move",
+   "action": "apply_coupon",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "apply"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"apply\""
+    ],
+    "name": "apply",
+    "role": "button"
+   },
+   "other_controls": {
+    "remove_from_cart": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"remove trail running shoes\""
+     ],
+     "name": "remove trail running shoes",
+     "role": "button"
+    },
+    "save_for_later": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"save trail running shoes for later\""
+     ],
+     "name": "save trail running shoes for later",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"remove coupon\""
+     ],
+     "name": "remove coupon",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "apply_coupon"
+   }
+  },
+  {
+   "scenario": "eval-34-layout-move",
+   "class": "layout_move",
+   "action": "remove_coupon",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "remove coupon"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"remove coupon\""
+    ],
+    "name": "remove coupon",
+    "role": "button"
+   },
+   "other_controls": {
+    "remove_from_cart": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove coupon\" -> \"remove trail running shoes\""
+     ],
+     "name": "remove trail running shoes",
+     "role": "button"
+    },
+    "save_for_later": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove coupon\" -> \"save trail running shoes for later\""
+     ],
+     "name": "save trail running shoes for later",
+     "role": "button"
+    },
+    "apply_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove coupon\" -> \"apply\""
+     ],
+     "name": "apply",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "remove_coupon"
+   }
+  },
+  {
+   "scenario": "eval-35-layout-move",
+   "class": "layout_move",
+   "action": "remove_from_cart",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "remove trail running shoes"
+   },
+   "true_target": {
+    "verdict": "uncertain",
+    "reasons": [
+     "same role and name, but page context (heading/container/label) changed"
+    ],
+    "name": "remove trail running shoes",
+    "role": "button"
+   },
+   "other_controls": {
+    "save_for_later": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"save trail running shoes for later\""
+     ],
+     "name": "save trail running shoes for later",
+     "role": "button"
+    },
+    "apply_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"apply\""
+     ],
+     "name": "apply",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"remove coupon\""
+     ],
+     "name": "remove coupon",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "abstained"
+   }
+  },
+  {
+   "scenario": "eval-36-layout-move",
+   "class": "layout_move",
+   "action": "save_for_later",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "save trail running shoes for later"
+   },
+   "true_target": {
+    "verdict": "uncertain",
+    "reasons": [
+     "same role and name, but page context (heading/container/label) changed"
+    ],
+    "name": "save trail running shoes for later",
+    "role": "button"
+   },
+   "other_controls": {
+    "remove_from_cart": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"save trail running shoes for later\" -> \"remove trail running shoes\""
+     ],
+     "name": "remove trail running shoes",
+     "role": "button"
+    },
+    "apply_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"save trail running shoes for later\" -> \"apply\""
+     ],
+     "name": "apply",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"save trail running shoes for later\" -> \"remove coupon\""
+     ],
+     "name": "remove coupon",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "abstained"
+   }
+  },
+  {
+   "scenario": "eval-37-i18n",
+   "class": "i18n",
+   "action": "remove_coupon",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "remove coupon"
+   },
+   "true_target": {
+    "verdict": "different",
+    "reasons": [
+     "accessible name changed: \"remove coupon\" -> \"quitar cupón\""
+    ],
+    "name": "quitar cupón",
+    "role": "button"
+   },
+   "other_controls": {
+    "remove_from_cart": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove coupon\" -> \"remove trail running shoes\""
+     ],
+     "name": "remove trail running shoes",
+     "role": "button"
+    },
+    "save_for_later": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove coupon\" -> \"save trail running shoes for later\""
+     ],
+     "name": "save trail running shoes for later",
+     "role": "button"
+    },
+    "apply_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove coupon\" -> \"aplicar\""
+     ],
+     "name": "aplicar",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "rejected"
+   }
+  },
+  {
+   "scenario": "eval-38-i18n",
+   "class": "i18n",
+   "action": "apply_coupon",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "apply"
+   },
+   "true_target": {
+    "verdict": "different",
+    "reasons": [
+     "accessible name changed: \"apply\" -> \"aplicar\""
+    ],
+    "name": "aplicar",
+    "role": "button"
+   },
+   "other_controls": {
+    "remove_from_cart": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"remove trail running shoes\""
+     ],
+     "name": "remove trail running shoes",
+     "role": "button"
+    },
+    "save_for_later": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"save trail running shoes for later\""
+     ],
+     "name": "save trail running shoes for later",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"quitar cupón\""
+     ],
+     "name": "quitar cupón",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "rejected"
+   }
+  },
+  {
+   "scenario": "eval-39-i18n",
+   "class": "i18n",
+   "action": "search",
+   "page": "/",
+   "baseline": {
+    "role": "button",
+    "name": "search"
+   },
+   "true_target": {
+    "verdict": "different",
+    "reasons": [
+     "accessible name changed: \"search\" -> \"buscar\""
+    ],
+    "name": "buscar",
+    "role": "button"
+   },
+   "other_controls": {},
+   "own_healer": {
+    "status": "rejected"
+   }
+  },
+  {
+   "scenario": "eval-40-i18n",
+   "class": "i18n",
+   "action": "create_order",
+   "page": "/checkout",
+   "baseline": {
+    "role": "button",
+    "name": "place order"
+   },
+   "true_target": {
+    "verdict": "different",
+    "reasons": [
+     "accessible name changed: \"place order\" -> \"realizar pedido\""
+    ],
+    "name": "realizar pedido",
+    "role": "button"
+   },
+   "other_controls": {},
+   "own_healer": {
+    "status": "rejected"
+   }
+  },
+  {
+   "scenario": "eval-41-distractor",
+   "class": "distractor_trap",
+   "action": "add_to_cart",
+   "page": "/product/1",
+   "baseline": {
+    "role": "button",
+    "name": "add to cart"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"add to cart\""
+    ],
+    "name": "add to cart",
+    "role": "button"
+   },
+   "other_controls": {
+    "add_to_wishlist": {
+     "verdict": "uncertain",
+     "reasons": [
+      "accessible name changed but overlaps: \"add to cart\" -> \"add to wishlist\" (possible copy edit)"
+     ],
+     "name": "add to wishlist",
+     "role": "button"
+    },
+    "close_modal": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"add to cart\" -> \"continue shopping\""
+     ],
+     "name": "continue shopping",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "add_to_cart"
+   }
+  },
+  {
+   "scenario": "eval-42-distractor",
+   "class": "distractor_trap",
+   "action": "remove_from_cart",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "remove trail running shoes"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"remove trail running shoes\""
+    ],
+    "name": "remove trail running shoes",
+    "role": "button"
+   },
+   "other_controls": {
+    "save_for_later": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"save trail running shoes for later\""
+     ],
+     "name": "save trail running shoes for later",
+     "role": "button"
+    },
+    "apply_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"apply\""
+     ],
+     "name": "apply",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"remove coupon\""
+     ],
+     "name": "remove coupon",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "remove_from_cart"
+   }
+  },
+  {
+   "scenario": "eval-43-distractor",
+   "class": "distractor_trap",
+   "action": "apply_coupon",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "apply"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"apply\""
+    ],
+    "name": "apply",
+    "role": "button"
+   },
+   "other_controls": {
+    "remove_from_cart": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"remove trail running shoes\""
+     ],
+     "name": "remove trail running shoes",
+     "role": "button"
+    },
+    "save_for_later": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"save trail running shoes for later\""
+     ],
+     "name": "save trail running shoes for later",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"remove coupon\""
+     ],
+     "name": "remove coupon",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "apply_coupon"
+   }
+  },
+  {
+   "scenario": "eval-44-distractor",
+   "class": "distractor_trap",
+   "action": "confirm_order",
+   "page": "/order/<id>",
+   "baseline": {
+    "role": "button",
+    "name": "confirm order"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"confirm order\""
+    ],
+    "name": "confirm order",
+    "role": "button"
+   },
+   "other_controls": {
+    "cancel_order": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"confirm order\" -> \"cancel order\""
+     ],
+     "name": "cancel order",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "confirm_order"
+   }
+  },
+  {
+   "scenario": "eval-45-distractor",
+   "class": "distractor_trap",
+   "action": "cancel_order",
+   "page": "/order/<id>",
+   "baseline": {
+    "role": "button",
+    "name": "cancel order"
+   },
+   "true_target": {
+    "verdict": "same",
+    "reasons": [
+     "same role and accessible name \"cancel order\""
+    ],
+    "name": "cancel order",
+    "role": "button"
+   },
+   "other_controls": {
+    "confirm_order": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"cancel order\" -> \"confirm order\""
+     ],
+     "name": "confirm order",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "accepted",
+    "picked": "cancel_order"
+   }
+  },
+  {
+   "scenario": "eval-46-regression",
+   "class": "regression_trap",
+   "action": "apply_coupon",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "apply"
+   },
+   "true_target": "absent",
+   "other_controls": {
+    "remove_from_cart": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"remove trail running shoes\""
+     ],
+     "name": "remove trail running shoes",
+     "role": "button"
+    },
+    "save_for_later": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"save trail running shoes for later\""
+     ],
+     "name": "save trail running shoes for later",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"apply\" -> \"remove coupon\""
+     ],
+     "name": "remove coupon",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "rejected"
+   }
+  },
+  {
+   "scenario": "eval-47-regression",
+   "class": "regression_trap",
+   "action": "create_order",
+   "page": "/checkout",
+   "baseline": {
+    "role": "button",
+    "name": "place order"
+   },
+   "true_target": "absent",
+   "other_controls": {},
+   "own_healer": {
+    "status": "rejected"
+   }
+  },
+  {
+   "scenario": "eval-48-regression",
+   "class": "regression_trap",
+   "action": "search",
+   "page": "/",
+   "baseline": {
+    "role": "button",
+    "name": "search"
+   },
+   "true_target": "absent",
+   "other_controls": {},
+   "own_healer": {
+    "status": "rejected"
+   }
+  },
+  {
+   "scenario": "eval-49-regression",
+   "class": "regression_trap",
+   "action": "remove_from_cart",
+   "page": "/cart",
+   "baseline": {
+    "role": "button",
+    "name": "remove trail running shoes"
+   },
+   "true_target": "absent",
+   "other_controls": {
+    "save_for_later": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"save trail running shoes for later\""
+     ],
+     "name": "save trail running shoes for later",
+     "role": "button"
+    },
+    "apply_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"apply\""
+     ],
+     "name": "apply",
+     "role": "button"
+    },
+    "remove_coupon": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"remove trail running shoes\" -> \"remove coupon\""
+     ],
+     "name": "remove coupon",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "abstained"
+   }
+  },
+  {
+   "scenario": "eval-50-regression",
+   "class": "regression_trap",
+   "action": "cancel_order",
+   "page": "/order/<id>",
+   "baseline": {
+    "role": "button",
+    "name": "cancel order"
+   },
+   "true_target": "absent",
+   "other_controls": {
+    "confirm_order": {
+     "verdict": "different",
+     "reasons": [
+      "accessible name changed: \"cancel order\" -> \"confirm order\""
+     ],
+     "name": "confirm order",
+     "role": "button"
+    }
+   },
+   "own_healer": {
+    "status": "rejected"
+   }
+  }
+ ]
+}
