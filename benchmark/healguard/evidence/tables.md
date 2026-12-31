@@ -1,4 +1,15 @@
-# Generated evidence
+# Generated evidence · healguard 1.1.0
+
+Suneet Malhotra wrote healguard, contacted HealWright to request this evaluation
+and supplied his own results for all 50 cases before testing began. HealWright
+ran the evaluation independently with prior knowledge of those results. It was
+unblinded. Malhotra reviewed the integration for technical correctness and
+approved publication. This was not independent peer review. HealWright retains
+responsibility for methodology, scoring decisions, interpretation and conclusions.
+
+Both runs missed 11 of 40 conventional targets. See the
+[report](../../../docs/HEALGUARD_EVALUATION.md) and
+[failure analysis](../../../docs/HEALGUARD_EVALUATION.md#mutation-and-failure-analysis).
 
 ## Overall
 

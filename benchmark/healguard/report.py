@@ -243,7 +243,13 @@ table{border-collapse:collapse;width:100%}td,th{padding:.65em;border-bottom:1px 
 th{position:sticky;top:0;background:#164e50;color:white}tr:nth-child(even){background:#f0f7f5}
 input{padding:.6em;font:inherit}section{overflow:auto;max-height:65vh}td{min-width:5em}</style>
 <h1>HealWright &times; healguard 1.1.0</h1>
-<p>Local technical review · eval1 and eval2 are repeated healguard runs. Other systems are historical.
+<p>Suneet Malhotra wrote healguard, contacted HealWright to request this evaluation
+and supplied his own results for all 50 cases before testing began. HealWright
+ran the evaluation independently with prior knowledge of those results. It was
+unblinded. Malhotra reviewed the integration for technical correctness and
+approved publication. This was not independent peer review. HealWright retains
+responsibility for methodology, scoring decisions, interpretation and conclusions.</p>
+<p>Eleven conventional targets went unrecovered in each run. eval1 and eval2 are repeated healguard runs. Other systems are historical.
 Removed red counts red tests on removed targets. Direct comparisons do not execute actions.</p>
 <label>Filter scenario rows <input type="search" id="query" placeholder="eval-35"></label>
 <script>document.getElementById('query').oninput=function(){
@@ -266,7 +272,19 @@ row.hidden=id.startsWith('eval-')&&!row.textContent.toLowerCase().includes(this.
         json.dumps(dict(overall=result, classes=classes), indent=2) + "\n", encoding="utf-8"
     )
     (base / "tables.md").write_text(
-        "# Generated evidence\n\n"
+        "# Generated evidence · healguard 1.1.0\n\n"
+        """Suneet Malhotra wrote healguard, contacted HealWright to request this evaluation
+and supplied his own results for all 50 cases before testing began. HealWright
+ran the evaluation independently with prior knowledge of those results. It was
+unblinded. Malhotra reviewed the integration for technical correctness and
+approved publication. This was not independent peer review. HealWright retains
+responsibility for methodology, scoring decisions, interpretation and conclusions.
+
+Both runs missed 11 of 40 conventional targets. See the
+[report](../../../docs/HEALGUARD_EVALUATION.md) and
+[failure analysis](../../../docs/HEALGUARD_EVALUATION.md#mutation-and-failure-analysis).
+
+"""
         + "\n".join(
             "## " + title + "\n\n" + table(headers, values) for title, headers, values in sections
         ),

@@ -1,6 +1,22 @@
 # Chaos Benchmark
 
-Status: **complete** (eval benchmark finished 2026-11-08; 11 runs). Results are only ever generated from files under `benchmark/results/`, never typed by hand.
+Historical six-system study: **complete** (eval benchmark finished 2026-11-08; 11 runs). Historical results are generated from files under `benchmark/results/`, never typed by hand.
+
+## healguard 1.1.0
+
+Suneet Malhotra wrote healguard, contacted HealWright to request this evaluation
+and supplied his own results for all 50 cases before testing began. HealWright
+ran the evaluation independently with prior knowledge of those results. It was
+unblinded. Malhotra reviewed the integration for technical correctness and
+approved publication. This was not independent peer review. HealWright retains
+responsibility for methodology, scoring decisions, interpretation and conclusions.
+
+[Both runs](../benchmark/healguard/evidence/tables.md) scored 50/50 each with
+zero harness errors. Each recovered 29/40 conventional targets (72.5%) and
+5/5 genuine targets among distractors. [Eleven conventional tests](HEALGUARD_EVALUATION.md#mutation-and-failure-analysis)
+remained red. All five removed targets stayed red safely. False heals were
+0/50 and precision was 34/34 among scenarios with an accepted heal.
+See the [report and reproduction instructions](HEALGUARD_EVALUATION.md).
 
 ## Ground truth
 

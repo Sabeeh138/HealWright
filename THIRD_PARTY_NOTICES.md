@@ -1,6 +1,6 @@
 # Third-party notices
 
-The optional external benchmark uses [healguard 1.1.0](https://www.npmjs.com/package/healguard/v/1.1.0)
+The optional external benchmark uses [healguard 1.1.0](https://registry.npmjs.org/healguard/1.1.0)
 (MIT, Copyright © 2026 Suneet Malhotra) and Playwright for Node 1.66.1
 (Apache-2.0). Both install separately under benchmark/healguard. No package
 source or private correspondence is redistributed by this integration.

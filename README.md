@@ -50,7 +50,7 @@ flowchart TB
 
 ## Results
 
-Measured on the **Chaos Benchmark**: a test shop with scripted UI mutations, and 50 frozen evaluation scenarios (40 healable changes and 10 traps that must stay red). The eval set was frozen before any tuning. Every number below is generated from `benchmark/results/`; method and details are in [`docs/BENCHMARK.md`](docs/BENCHMARK.md).
+Measured on the **Chaos Benchmark**: a test shop with scripted UI mutations, and 50 frozen evaluation scenarios (40 conventional changes, five distractors and five removed targets). The eval set was frozen before any tuning. Every number in the historical comparison is generated from `benchmark/results/`; method and details are in [`docs/BENCHMARK.md`](docs/BENCHMARK.md).
 
 | System | Runs | True heal rate | False heals on traps (per run) | Precision | Tier-1 share |
 | --- | --- | --- | --- | --- | --- |
@@ -102,8 +102,23 @@ Browse runs and heal events (screenshots, candidate scores, recorded versus obse
 
 ## Benchmark
 
-The separate [healguard 1.1.0 evaluation](docs/HEALGUARD_EVALUATION.md) includes
-scenario evidence, verifier policies and repeat runs. Its dependencies are optional.
+### healguard 1.1.0
+
+Suneet Malhotra wrote healguard, contacted HealWright to request this evaluation
+and supplied his own results for all 50 cases before testing began. HealWright
+ran the evaluation independently with prior knowledge of those results. It was
+unblinded. Malhotra reviewed the integration for technical correctness and
+approved publication. This was not independent peer review. HealWright retains
+responsibility for methodology, scoring decisions, interpretation and conclusions.
+
+[Both runs](benchmark/healguard/evidence/tables.md) scored 50/50 each with
+zero harness errors. Each recovered 29/40 conventional targets (72.5%) and
+5/5 genuine targets among distractors. [Eleven conventional tests](docs/HEALGUARD_EVALUATION.md#mutation-and-failure-analysis)
+remained red. All five removed targets stayed red safely. False heals were
+0/50 and precision was 34/34 among scenarios with an accepted heal.
+See the [report and reproduction instructions](docs/HEALGUARD_EVALUATION.md).
+
+### Historical benchmark commands
 
 ```bash
 uv run python -m benchmark.run --split dev --system healwright --vlm-mode replay

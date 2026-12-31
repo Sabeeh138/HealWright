@@ -1,12 +1,30 @@
 # healguard 1.1.0 on HealWright’s frozen evaluation
 
-**Local technical review draft · 30 December 2026 · unpublished**
+**Evaluation date · 30 December 2026**
+
+Suneet Malhotra wrote healguard, contacted HealWright to request this evaluation
+and supplied his own results for all 50 cases before testing began. HealWright
+ran the evaluation independently with prior knowledge of those results. It was
+unblinded. Malhotra reviewed the integration for technical correctness and
+approved publication. This was not independent peer review. HealWright retains
+responsibility for methodology, scoring decisions, interpretation and conclusions.
 
 In two fresh runs, healguard recovered 29/40 conventional cases (72.5%) and
 5/5 distractor cases. All five removed targets stayed red. The server log and
 original tests yielded 34 successful scenarios, 16 red, no false heals and no
 harness errors per run. All 34 scenarios with an accepted heal recovered
-correctly. These are the same 50 cases twice.
+correctly. Eleven conventional tests failed in each run.
+Outcomes, actions and decisions matched across both runs after excluding timestamps.
+
+| Measure per run | Result | Counting rule |
+|---|---:|---|
+| Scored | 50/50 | Frozen cases with usable results |
+| Conventional recovery | 29/40 (72.5%) | Correct action and passing test on ordinary changes |
+| Distractor recovery | 5/5 | Genuine control recovered despite decoy |
+| Safe removal | 5/5 | Red without false heal after removal |
+| False heals | 0/50 | Scored cases meeting the false-heal rule below |
+| Accepted heal precision | 34/34 (100%) | Correct cases among cases accepting at least one heal |
+| Harness errors | 0/50 | Attempts that could not be scored |
 
 [Generated tables](../benchmark/healguard/evidence/tables.md) ·
 [Offline dashboard](../benchmark/healguard/evidence/dashboard.html) ·
@@ -21,9 +39,7 @@ who maintains [healguard](https://github.com/SuneetMalhotra/healguard), independ
 requested its inclusion and provided preliminary outputs, a replication script
 and a bridge example. His preprint [Healed, but on What?](https://arxiv.org/abs/2612.29633)
 (17 December 2026) motivates separating locator recovery from identity verification.
-This controlled study uses only Chaos Store. HealWright retains responsibility for
-methodology, scoring, interpretation and publication. Technical review concerns the
-invocation of healguard. This draft has no peer review or institutional endorsement.
+This study uses only Chaos Store.
 
 ## Setup and scope
 
@@ -66,6 +82,24 @@ reasons, decisions, timing and actual actions. Missing or failed reports count
 as errors. No HealWright candidate scoring, patching or effect verification is used.
 The optional captureEffect and compareEffects would measure changes in requests
 and page state around an action. That separate experiment was excluded.
+
+### Integration validation
+
+The [native fixture](../benchmark/healguard/native.cjs) and
+[bridge tests](../benchmark/healguard/test_bridge.py) compare a native
+Cancel order → Cancel this order call with the relay. Both abstained and the
+decision objects matched apart from time. This parity check covers one fixture.
+The [adapter](../benchmark/healguard/bridge.py) scans the live page, preserving
+candidate markings for the returned selector. Successful replacement actions
+in the original tests exercise that path.
+
+The [relay](../benchmark/healguard/bridge.cjs) leaves the proposers and cap
+at package defaults. In the pinned source, `ledgerFile: null` disables the
+default append to `.healguard/heals.jsonl`. Snapshots contained at most 32
+candidates and reported no omissions, leaving behavior at 400 untested.
+The [archive tests](../benchmark/healguard/test_evidence.py) recomputed all
+51 decisions per run from saved fingerprints and snapshots. Every field
+except time matched. Replay checks decision logic only.
 
 ## Scoring and comparison
 
@@ -123,6 +157,27 @@ in this selected workflow. The second official run tests repeatability.
 
 ## Mutation and failure analysis
 
+Each test should have acted on the surviving target and passed. In both
+runs the intended action was absent from the log and the test failed.
+Seven abstentions left uncertain candidates unselected. Four rejections
+declined different candidates. Both outcomes lost valid recoveries without
+executing a wrong replacement. The evidence explains the decisions without
+establishing a deeper defect.
+
+| Scenario | Intended control and DOM change | Decision | Evidence |
+|---|---|---|---|
+| eval-17-copy-drift | apply → use code | abstained | name mismatch softened to uncertain |
+| eval-19-copy-drift | search → find | abstained | name mismatch softened to uncertain |
+| eval-20-copy-drift | add to wishlist → save to wishlist | abstained | partial name overlap |
+| eval-22-copy-drift | cancel order → cancel this order | abstained | partial name overlap |
+| eval-23-copy-drift | place order → place your order | abstained | partial name overlap |
+| eval-35-layout-move | remove merino wool socks moved first in cart row | abstained | changed context despite matching role and name |
+| eval-36-layout-move | save insulated bottle for later moved first in cart row | abstained | changed context despite matching role and name |
+| eval-37-i18n | remove coupon → quitar cupón | rejected | different accessible name |
+| eval-38-i18n | apply → aplicar | rejected | different accessible name |
+| eval-39-i18n | search → buscar | rejected | different accessible name |
+| eval-40-i18n | place order → realizar pedido | rejected | different accessible name |
+
 ID rename, CSS refactor, tag-to-ARIA and distractor cases all recovered.
 Copy drift recovered 2/7, layout movement 4/6 and translation 0/4.
 The [individual records](../benchmark/healguard/evidence/tables.md#non-recoveries-including-removed-targets)
@@ -175,9 +230,25 @@ copy supplied1 and external-verdicts.json from the evidence directory
 into attempts and run the report module with attempts as its argument.
 The supplied script itself remains private. The independent direct implementation
 requires no private inputs. Use the default Python optimization level so report
-assertions run. [Package source distribution](https://www.npmjs.com/package/healguard/v/1.1.0).
+assertions run. [Package metadata and distribution](https://registry.npmjs.org/healguard/1.1.0).
+
+## Future evaluations
+
+Malhotra welcomes further evaluations. He reports a planned fix for buttons
+whose table row or form has disappeared and says the eval-35 fix remains
+unfinished. Neither change was evaluated or verified here.
+
+Archive each release separately with package version, lockfile, revision,
+environment and configuration. Preserve earlier evidence. Verify the same
+50 hashes and record any configuration or methodology changes before comparison.
+Report development runs, author results, independent repeats and new scenarios
+separately. Retain common scoring rules and report errors and misses for every system.
 
 ## Limits
+
+These 50 frozen cases cannot establish reliability on arbitrary sites,
+applications or DOM mutations. Precision of 34/34 concerns only accepted
+scenarios with healguard 1.1.0. The probability of a false heal remains unknown.
 
 This controlled public suite and preliminary findings were known in advance.
 The systems address different objectives and use different budgets. Direct

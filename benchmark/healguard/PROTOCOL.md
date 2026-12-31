@@ -43,3 +43,8 @@ None at freeze. The following entries track subsequent changes.
   because the cart items differed. Reviewed repeat decisions without timestamps
   and noted frontend installation overlapping the second run. No changes to
   candidate selection, acceptance, scoring, scenario membership or retries.
+* 2026-12-31, publication review. Suneet Malhotra completed technical review
+  and approved publication. Added disclosures, individual conventional misses,
+  versioning guidance and a saved-decision replay test to the material archived
+  at `8f63b50`. No change to the protocol, raw measurements or metrics.
+  See the [report](../../docs/HEALGUARD_EVALUATION.md) for review scope.
