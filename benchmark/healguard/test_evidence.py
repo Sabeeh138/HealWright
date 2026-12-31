@@ -38,6 +38,22 @@ def test_repeats() -> None:
     assert normalized("eval1") == normalized("eval2")
 
 
+def test_snapshot_replay() -> None:
+    for name in ("eval1", "eval2"):
+        rows = read(next((BASE / name).glob("*/*/results.json")))["rows"]
+        for row in rows:
+            for event in row["events"]:
+                original = event["original"]
+                source = bridge.request("source", original=original)["source"]
+                snapshot = {"source": source, "data": event["snapshot"]}
+                assert snapshot["data"]["omitted"] == 0
+                actual = bridge.request("decide", original=original, snapshot=snapshot)["decision"]
+                expected = event["decision"]
+                actual.pop("at")
+                expected.pop("at")
+                assert actual == expected, row["id"]
+
+
 def test_identical_policy_inputs() -> None:
     for line in (BASE / "direct1/direct.jsonl").read_bytes().splitlines():
         for ctrl in json.loads(line)["controls"].values():
